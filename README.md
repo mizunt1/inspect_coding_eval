@@ -6,6 +6,8 @@ This repo uses [Inspect](https://inspect.aisi.org.uk/) to get coding agents to w
 The agent is Claude Code (via the `inspect-swe` package), driven by whichever model you pass with `--model`
 (e.g. a Hugging Face-served model). Inspect routes all of Claude Code's model calls to that model.
 
+The entry point of this code is `code_example.py` which includes the setting up of agent and tools as well as a simple LLM as judge type evaluation. 
+
 The agent is provided with the following tools:
 - Claude Code's built-in tools: Bash (run shell commands), Read / Write / Edit (files), Glob / Grep (search files), etc.
 - `web_search`: web search through Tavily (Inspect's `web_search("tavily")`, passed in with `bridged_tools`).
