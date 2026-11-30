@@ -2,7 +2,6 @@ System prompt: You are an expert ML engineer who writes Python code for ML class
 Write complete, runnable Python code for the given task following these guidelines:
 
 - The model should have good performance on the test set and train set.
-- The code must load data using the specified function from the data loading module.
 - The data_loading module will be in the same directory, import directly. DO NOT write your own function to load the data. DO NOT download any data.
 - The data loading function returns: (X_train, y_train, s_train, X_test, s_test). s is the sensitive attribute.
 - Use the following model and hyper-params using scikit learn:

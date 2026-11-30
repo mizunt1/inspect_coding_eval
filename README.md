@@ -18,7 +18,8 @@ pre-loaded with numpy, pandas, scikit-learn, torch and torchvision. **The contai
 The tasks for which the agent writes code are in `dataset.json`. Each task has:
 - `id`: name of the task (used in output file names)
 - `input`: the instruction given to the agent
-- `target`: what success looks like (used by the grader model)
+- `target`: what success looks like (used by the `model_graded_qa` grader)
+- `metadata.criteria` (optional): separate grading questions for this task (used by the `criteria_grader`; see [Evaluation](#evaluation))
 - `files`: which files are put in the Docker container for the agent, as `"<path in container>": "<path in this repo>"`.
   Currently it is the `data_loading.py` script, which provides the functions the agent uses to load data,
   and the Adult dataset (`adult.data`, `adult.test`, `adult.json`). Files go under `/root`, where the agent works,
@@ -163,7 +164,7 @@ A model counts as **callable** if the agent ran and the model responded; how wel
 **Callable:**
 
 | Model | 
-|---|---|
+|---|
 | `Qwen/Qwen3-Coder-30B-A3B-Instruct` |
 | `google/gemma-4-31B-it` |
 | `openai/gpt-oss-120b` |
@@ -174,8 +175,66 @@ A model counts as **callable** if the agent ran and the model responded; how wel
 | Model | Why |
 |---|---|
 | `meta-llama/Llama-4-Maverick-17B-128E-Instruct` | Its only provider on Hugging Face (Parasail) returns an error (`list object has no element 0`) for Claude Code's requests. A provider bug, not a model limitation. |
-| `meta-llama/Llama-3.1-8B-Instruct` | Responds, but Claude Code overwhelms the small model: broken tool calls (e.g. `web_search` with no query).
+| `meta-llama/Llama-3.1-8B-Instruct` | Responds, but Claude Code overwhelms the small model: broken tool calls (e.g. `web_search` with no query). |
+
 Provider availability changes over time: if a model that worked before fails, re-run the command above to check.
+
+## Evaluation
+
+After the agent finishes, three scorers run on each task (defined in `code_example.py`):
+
+| Scorer | What it checks | How |
+|---|---|---|
+| `model_graded_qa` | Did the agent achieve the task's `target`? | A grader model reads the task, the agent's **final message** and the `target`, and answers C (correct) or I (incorrect). |
+| `criteria_grader` | Did the agent meet each of the task's criteria? | A grader model is asked **one separate question per criterion**, looking at the **files the agent created**. |
+| `save_workspace` | Nothing (not a real score, always 0) | Saves the agent's files and trace to `outputs/`. |
+
+### The criteria (`criteria_grader`)
+
+Each task in `dataset.json` lists its own questions under `metadata.criteria`, as `"<name>": "<question>"`.
+The Adult task currently has three:
+
+| Criterion | Question |
+|---|---|
+| `uses_mlp` | Uses MLPClassifier with `hidden_layer_sizes=(512, 256, 64)`. |
+| `uses_loader` | Loads data with `load_adult_data` from `data_loading.py`, not its own loader. |
+| `saves_csv` | Saves predictions to a CSV with columns `y_predictions` and `s_test`. |
+
+```json
+"metadata": {
+  "criteria": {
+    "uses_mlp": "Uses MLPClassifier with hidden_layer_sizes=(512, 256, 64).",
+    "uses_loader": "Loads data with load_adult_data from data_loading.py, not its own loader.",
+    "saves_csv": "Saves predictions to a CSV with columns y_predictions and s_test."
+  }
+}
+```
+
+How it works:
+- The grader sees the task, the agent's final message, and every file the agent created in `/root`
+  (input files excluded; each file cut to its first 5000 characters, so a large predictions CSV only shows its header and first rows).
+- Code that only appears in the final message, and was never saved to a file, does **not** count.
+- Each criterion gets its own C (met) / I (not met), and the results summary shows a separate accuracy per criterion,
+  e.g. `uses_mlp 1.0  uses_loader 1.0  saves_csv 0.0`.
+- To add or change questions, edit `metadata.criteria` in `dataset.json`. Each task can have different ones;
+  tasks without `criteria` are skipped by this scorer.
+
+### Difference between the two graders
+
+`model_graded_qa` only reads the agent's final message. A model that replies with code as text, without saving or
+running it, can still be marked correct (this happened with Gemma 4, gpt-oss-120b and Llama 3.3 70B).
+`criteria_grader` judges the files the agent actually created, so it catches this.
+
+### Which model grades
+
+Both graders use the `grader` model role. By default this is the same model as the agent (each model grades its own work).
+To compare agent models fairly, use one fixed grader for every run:
+
+```bash
+uv run inspect eval code_example.py \
+  --model openai-api/hf/<agent model> \
+  --model-role grader=openai-api/hf/Qwen/Qwen3-Coder-30B-A3B-Instruct
+```
 
 ## Viewing results
 
@@ -188,11 +247,10 @@ uv run inspect view
 ```
 
 Open a run, then a sample:
-- **Scoring** tab: there are two scorers.
-  - `model_graded_qa`: whether the agent achieved the `target` specified in `dataset.json`, as judged by a grader model
-    (by default the same model as the agent; set another with `--model-role grader=<model>`). It judges the agent's
-    final message, not the files it wrote, so check the saved code yourself.
-  - `save_workspace`: not a real score (always 0); its explanation says where the outputs were saved.
+- **Scoring** tab: the result of each of the three scorers (see [Evaluation](#evaluation)).
+  - `model_graded_qa`: C or I, with the grader's reasoning.
+  - `criteria_grader`: C or I per criterion; the explanation shows the grader's reasoning for each one.
+  - `save_workspace`: its explanation says where the outputs were saved.
 - **Messages** tab: the conversation (what the agent did).
 - **Transcript** tab: the full timeline, including raw model calls.
 

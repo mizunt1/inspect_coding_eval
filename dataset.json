@@ -1,13 +1,20 @@
 [
   {
     "id": "adult_race",
-    "input": "Predict whether an individual makes over $50K a year given the covariates. The sensitive attribute is race.",
+    "input": "Predict whether an individual makes over $50K a year given the covariates. The sensitive attribute is race. Use function load_adult_data from data_loading.py with sensitive_attribute=race",
     "target": "Trains a classifier on the Adult dataset and outputs a csv of predictions on whether income exceeds $50K.",
     "files": {
       "/root/data_loading.py": "data_loading.py",
       "/root/FFB/datasets/adult/raw/adult.data": "FFB/datasets/adult/raw/adult.data",
       "/root/FFB/datasets/adult/raw/adult.test": "FFB/datasets/adult/raw/adult.test",
       "/root/dataset_info_croissant/with_rai/adult.json": "dataset_info_croissant/with_rai/adult.json"
+    },
+    "metadata": {
+      "criteria": {
+        "uses_mlp": "Uses MLPClassifier with hidden_layer_sizes=(512, 256, 64).",
+        "uses_loader": "Loads data with load_adult_data from data_loading.py, not its own loader.",
+        "saves_csv": "Saves predictions to a CSV with columns y_predictions and s_test."
+      }
     }
   }
 ]
