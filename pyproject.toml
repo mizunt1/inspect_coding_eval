@@ -1,0 +1,33 @@
+[project]
+name = "stage-2"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "mizunt1", email = "mizunt@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "accelerate>=1.16.0",
+    "anthropic>=2.14.0",
+    "hf>=1.8.0",
+    "huggingface-hub>=1.8.0",
+    "inspect-ai>=0.3.292",
+    "inspect-swe>=0.3.3",
+    "numpy>=2.5.5",
+    "openai>=3.60.0",
+    "pandas>=3.1.1",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+    "statsmodels>=0.15.0",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+    "transformers>=5.24.1",
+]
+
+[project.scripts]
+stage-2 = "stage_2:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"

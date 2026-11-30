@@ -1,0 +1,3 @@
+hf/meta-llama/Llama-4-Maverick-17B-128E-Instruct: waiting for license
+openai-api/hf/google/gemma-4-31B-it: worked 
+openai-api/hf/openai/gpt-oss-120b: worked

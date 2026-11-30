@@ -1,0 +1,80 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "german_credit",
+  "identifier": "german_credit",
+  "description": "The dataset consists of 1000 individual financial records categorized by credit risk status. Each entry includes 20 distinct features covering personal status, employment duration, housing type, and existing credit obligations. The variables encompass categorical and numerical attributes such as savings account balances, installment rates, and credit history duration. The target variable represents a binary classification of creditworthiness. The data structure facilitates the analysis of multivariate relationships between socioeconomic indicators and financial behavior. It serves as a standard benchmark for evaluating algorithmic performance in binary classification tasks. The collection captures a snapshot of consumer financial profiles within a specific institutional context.",
+  "abstract": "A tabular dataset of 1000 financial profiles used for binary credit risk classification benchmarking.",
+  "keywords": [
+    "finance",
+    "credit risk",
+    "binary classification",
+    "socioeconomic",
+    "tabular data",
+    "algorithmic fairness",
+    "benchmark",
+    "consumer behavior"
+  ],
+  "url": "",
+  "version": "",
+  "license": "",
+  "citeAs": "",
+  "datePublished": null,
+  "creator": {
+    "@type": "sc:Organization",
+    "name": ""
+  },
+  "publisher": {
+    "@type": "sc:Organization",
+    "name": ""
+  },
+  "distribution": [],
+  "recordSet": []
+}

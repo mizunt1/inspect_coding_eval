@@ -1,0 +1,93 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": [
+    "http://mlcommons.org/croissant/1.0",
+    "http://mlcommons.org/croissant/RAI/1.0"
+  ],
+  "name": "acs",
+  "identifier": "acs",
+  "description": "The American Community Survey (ACS) dataset comprises microdata samples derived from annual U.S. Census Bureau household surveys. It captures multi-dimensional socioeconomic indicators including income, employment status, public health coverage, geographic mobility, and commute patterns. The dataset integrates granular demographic attributes such as age, ancestry, citizenship, nativity, and disability status alongside household-level variables. Data is structured as tabular records representing individual respondents across various states and years. Researchers utilize these features to model complex societal outcomes through binary classification or regression tasks. The collection represents a comprehensive snapshot of the U.S. population's living conditions and economic participation.",
+  "abstract": "This dataset provides a longitudinal, multi-state repository of U.S. census-based socioeconomic microdata for predictive modeling of demographic and household outcomes.",
+  "keywords": [
+    "socioeconomics",
+    "demographics",
+    "census",
+    "tabular",
+    "income",
+    "employment",
+    "public health",
+    "mobility",
+    "U.S. population"
+  ],
+  "url": "https://github.com/socialfoundations/folktables",
+  "version": "1.0",
+  "license": "CC-BY-4.0",
+  "citeAs": "Ding, F., Hardt, M., Miller, J., & Schmidt, L. (2021). Retiring Adult: New Datasets for Fair Machine Learning.",
+  "datePublished": "2021-08-01",
+  "creator": {
+    "@type": "sc:Organization",
+    "name": "Social Foundations of AI"
+  },
+  "publisher": {
+    "@type": "sc:Organization",
+    "name": "NeurIPS Datasets and Benchmarks Track"
+  },
+  "distribution": [],
+  "recordSet": [],
+  "rai:dataUseCases": "Enables algorithmic auditing for fairness in automated loan underwriting and targeted resource allocation for public social services.",
+  "rai:dataLimitations": "Features are limited by self-reported survey responses, which may contain recall errors or missing values for sensitive household financial metrics.",
+  "rai:dataCollection": "compiled from annual U.S. Census Bureau household surveys",
+  "rai:dataCollectionType": "survey",
+  "rai:dataBiases": "Under-representation of marginalized groups and non-traditional households may skew predictive performance, limiting generalizability to transient or undocumented populations.",
+  "rai:dataSocialImpact": "informs equitable public policy and civil rights compliance monitoring",
+  "rai:dataSensitive": "contains PII-adjacent demographic and socioeconomic variables",
+  "rai:dataPreprocessingProtocol": "standardized feature encoding and categorical mapping",
+  "rai:dataAnnotationProtocol": "derived from official Census Bureau classification schemas"
+}

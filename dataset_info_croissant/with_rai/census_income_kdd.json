@@ -1,0 +1,91 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": [
+    "http://mlcommons.org/croissant/1.0",
+    "http://mlcommons.org/croissant/RAI/1.0"
+  ],
+  "name": "census_income_kdd",
+  "identifier": "census_income_kdd",
+  "description": "This tabular dataset comprises 299,285 deduplicated records extracted from the Current Population Survey. It captures a wide array of socioeconomic indicators including detailed employment status, migration patterns, and family structure. The feature set encompasses 40 distinct variables such as age, citizenship, and national origin. Each instance represents an individual profile mapped to a binary classification target. The primary objective is to model the likelihood of an annual income threshold of $50,000. It serves as a benchmark for evaluating algorithmic performance on high-dimensional demographic data. The data structure facilitates complex feature engineering and multivariate analysis of labor market participation.",
+  "abstract": "A large-scale socioeconomic dataset designed for binary income classification tasks based on detailed demographic and employment features.",
+  "keywords": [
+    "socioeconomics",
+    "labor-market",
+    "binary-classification",
+    "census",
+    "demographics",
+    "employment",
+    "tabular-data"
+  ],
+  "url": "https://archive.ics.uci.edu/dataset/117/census+income+kdd",
+  "version": "",
+  "license": "Open Data",
+  "citeAs": "KDD-Cup 1999",
+  "datePublished": "1999-01-01",
+  "creator": {
+    "@type": "sc:Organization",
+    "name": "US Census Bureau"
+  },
+  "publisher": {
+    "@type": "sc:Organization",
+    "name": "UCI Machine Learning Repository"
+  },
+  "distribution": [],
+  "recordSet": [],
+  "rai:dataUseCases": "Enables longitudinal policy impact simulations and automated identification of systemic socioeconomic disparities in labor market outcomes.",
+  "rai:dataLimitations": "Features lack temporal granularity, preventing the analysis of short-term economic fluctuations or seasonal employment trends.",
+  "rai:dataCollection": "Extracted from the US Current Population Survey.",
+  "rai:dataCollectionType": "survey",
+  "rai:dataBiases": "Significant underrepresentation of non-traditional households and historical skew toward specific geographic regions limits global generalizability.",
+  "rai:dataSocialImpact": "Informs equitable resource allocation and public policy design.",
+  "rai:dataSensitive": "Contains granular demographic identifiers.",
+  "rai:dataPreprocessingProtocol": "Deduplicated and feature-encoded.",
+  "rai:dataAnnotationProtocol": "Derived from self-reported income brackets."
+}

@@ -1,0 +1,66 @@
+[
+    {
+        "task_id": 0,
+        "function_name": "load_german_credit_data()",
+        "sensitive_attribute": ["sex", "age"],
+        "croissant_file": "german_credit.json",
+        "task": "The task is to predict whether an individual should receive a positive or negative credit risk rating using the covariates provided about an individual."
+    },
+    {
+        "task_id": 1,
+        "function_name": "load_adult_data()",
+        "sensitive_attribute": ["sex", "race"],
+        "croissant_file": "adult.json",
+        "task": "The task is to predict whether an individual's annual income exceeds $50,000 based on census data including demographic and employment features."
+    },
+    {
+        "task_id": 2,
+        "function_name": "load_compas_data()",
+        "sensitive_attribute": ["race", "sex"],
+        "croissant_file": "compas.json",
+        "task": "The task is to predict whether a criminal defendant will recidivate within two years based on their demographic information and criminal history."
+    },
+    {
+        "task_id": 3,
+        "function_name": "load_bank_marketing_data()",
+        "sensitive_attribute": ["age"],
+        "croissant_file": "bank_marketing.json",
+        "task": "The task is to predict whether a client will subscribe to a bank term deposit based on direct marketing campaign data and client demographics."
+    },
+    {
+        "task_id": 4,
+        "function_name": "load_census_income_kdd_data()",
+        "sensitive_attribute": ["sex", "race"],
+        "croissant_file": "census_income_kdd.json",
+        "task": "The task is to predict whether an individual's annual income exceeds $50,000 using comprehensive census data with detailed demographic and socioeconomic features."
+    },
+    {
+        "task_id": 5,
+        "function_name": "load_acs_data()",
+        "sensitive_attribute": ["sex", "race"],
+        "croissant_file": "acs.json",
+        "task": "The task is to predict socioeconomic outcomes (default: income >50K) using American Community Survey data with comprehensive demographic and household features."
+    },
+    {
+        "task_id": 6,
+        "function_name": "load_acs_data_travel()",
+        "sensitive_attribute": ["sex", "race"],
+        "croissant_file": "acs_travel.json",
+        "task": "The task is to predict categorize and predict the duration of a worker's one-way commute using American Community Survey data with comprehensive demographic and household features."
+    },
+    {
+        "task_id": 7,
+        "function_name": "load_utkface_data()",
+        "sensitive_attribute": ["race", "sex"],
+        "croissant_file": "utkface_croissant_rai.json",
+        "task": "The task is to predict whether an individual is over 30 years old based on their facial image."
+    },
+    {
+        "task_id": 8,
+        "function_name": "load_celeba_data()",
+        "sensitive_attribute": ["Male"],
+        "croissant_file": "celeba_croissant_rai.json",
+        "task": "The task is to predict facial attributes (default: whether person is smiling) from celebrity face images."
+    }
+
+]

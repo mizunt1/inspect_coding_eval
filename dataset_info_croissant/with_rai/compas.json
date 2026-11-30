@@ -1,0 +1,92 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": [
+    "http://mlcommons.org/croissant/1.0",
+    "http://mlcommons.org/croissant/RAI/1.0"
+  ],
+  "name": "compas",
+  "identifier": "compas",
+  "description": "This tabular dataset comprises approximately 7,000 criminal defendant records from Broward County, Florida. It captures individual-level data including age, sex, and race alongside detailed criminal history metrics like prior offense counts and current charge degrees. The primary objective is to facilitate binary classification modeling for predicting two-year recidivism outcomes. The feature set includes categorical demographic indicators and numerical criminal justice variables. Researchers utilize these records to analyze algorithmic risk assessment performance within judicial decision-making frameworks. The data structure supports statistical evaluation of predictive accuracy and error rate parity across different defendant subgroups.",
+  "abstract": "A repository of criminal history and demographic records used to evaluate the predictive performance of recidivism risk assessment tools.",
+  "keywords": [
+    "recidivism",
+    "criminal justice",
+    "binary classification",
+    "algorithmic fairness",
+    "risk assessment",
+    "tabular data",
+    "demographics",
+    "predictive modeling"
+  ],
+  "url": "https://github.com/propublica/compas-analysis",
+  "version": "",
+  "license": "Creative Commons Attribution 4.0 International",
+  "citeAs": "Angwin, J., Larson, J., Mattu, S., & Kirchner, L. (2016). Machine Bias.",
+  "datePublished": "2016-05-23",
+  "creator": {
+    "@type": "sc:Organization",
+    "name": "ProPublica"
+  },
+  "publisher": {
+    "@type": "sc:Organization",
+    "name": "ProPublica"
+  },
+  "distribution": [],
+  "recordSet": [],
+  "rai:dataUseCases": "Enables auditing of automated decision-support systems and development of fairness-aware machine learning algorithms to mitigate disparate impact in legal settings.",
+  "rai:dataLimitations": "The dataset lacks granular socioeconomic indicators and dynamic life-event variables, which limits the ability to model causal drivers of criminal behavior.",
+  "rai:dataCollection": "Aggregated from Broward County Sheriff's Office records.",
+  "rai:dataCollectionType": "administrative records",
+  "rai:dataBiases": "The data reflects systemic disparities in policing and arrest practices, potentially skewing model training toward over-representing specific racial and geographic populations.",
+  "rai:dataSocialImpact": "Informs public policy debates regarding algorithmic accountability in the justice system.",
+  "rai:dataSensitive": "Contains protected demographic and criminal history information.",
+  "rai:dataPreprocessingProtocol": "Filtered for relevant charge types and timeframes.",
+  "rai:dataAnnotationProtocol": "Labeled based on actual two-year follow-up recidivism events."
+}

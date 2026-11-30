@@ -1,0 +1,79 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "bank_marketing",
+  "identifier": "bank_marketing",
+  "description": "This dataset comprises 41,188 records derived from direct marketing campaigns conducted by a Portuguese banking institution. It captures a comprehensive array of client attributes including age, professional occupation, marital status, and educational attainment. The data incorporates specific interaction metrics such as the contact communication type, month of outreach, and day of the week. Macro-economic indicators like the employment variation rate, consumer price index, and Euribor three-month rate are integrated as contextual features. Each instance represents a unique customer interaction, with the primary objective of determining the likelihood of a term deposit subscription. The feature set is structured for binary classification modeling, facilitating the analysis of campaign efficacy. It serves as a benchmark for evaluating predictive performance in financial services analytics.",
+  "abstract": "A tabular collection of customer demographic and economic data designed to predict consumer response to banking solicitation campaigns.",
+  "keywords": [
+    "banking",
+    "marketing",
+    "binary classification",
+    "tabular data",
+    "financial services",
+    "customer behavior",
+    "economic indicators"
+  ],
+  "url": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+  "version": "",
+  "license": "CC BY 4.0",
+  "citeAs": "Moro, S., Cortez, P., & Rita, P. (2014). A Data-Driven Approach to Predict the Success of Bank Telemarketing. Decision Support Systems.",
+  "datePublished": "2012-02-14",
+  "creator": {
+    "@type": "sc:Organization",
+    "name": "Sérgio Moro, Paulo Cortez, Paulo Rita"
+  },
+  "publisher": {
+    "@type": "sc:Organization",
+    "name": "UCI Machine Learning Repository"
+  },
+  "distribution": [],
+  "recordSet": []
+}

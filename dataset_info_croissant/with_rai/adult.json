@@ -1,0 +1,92 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": [
+    "http://mlcommons.org/croissant/1.0",
+    "http://mlcommons.org/croissant/RAI/1.0"
+  ],
+  "name": "adult",
+  "identifier": "adult",
+  "description": "This tabular dataset comprises 48,842 individual records extracted from the 1994 United States Census Bureau database. Each instance contains 14 distinct attributes representing personal and professional characteristics of the subjects. Key variables include age, educational attainment, occupation, workclass, marital status, and weekly working hours. The primary objective is to categorize individuals into one of two income brackets based on these socioeconomic indicators. The dataset is split into a training set of 32,561 entries and a test set of 16,281 entries. It serves as a foundational benchmark for evaluating binary classification algorithms in predictive modeling. The features provide a snapshot of labor market participation and demographic distribution during the mid-1990s.",
+  "abstract": "A benchmark census-derived dataset used for training and testing binary classification models to predict income thresholds based on socioeconomic and demographic features.",
+  "keywords": [
+    "census",
+    "socioeconomic",
+    "binary classification",
+    "labor market",
+    "demographics",
+    "tabular data",
+    "income prediction",
+    "machine learning benchmark"
+  ],
+  "url": "https://archive.ics.uci.edu/ml/datasets/adult",
+  "version": "",
+  "license": "CC BY 4.0",
+  "citeAs": "Kohavi, R. (1996). Scaling Up the Accuracy of Naive-Bayes Classifiers: a Decision-Tree Hybrid.",
+  "datePublished": "1996-05-01",
+  "creator": {
+    "@type": "sc:Organization",
+    "name": "Ron Kohavi"
+  },
+  "publisher": {
+    "@type": "sc:Organization",
+    "name": "UCI Machine Learning Repository"
+  },
+  "distribution": [],
+  "recordSet": [],
+  "rai:dataUseCases": "Enables comparative analysis of algorithmic fairness and feature importance ranking in sociopolitical policy modeling.",
+  "rai:dataLimitations": "Features lack temporal granularity and modern economic indicators, rendering the data obsolete for contemporary income forecasting.",
+  "rai:dataCollection": "Extracted from the 1994 Current Population Survey",
+  "rai:dataCollectionType": "survey",
+  "rai:dataBiases": "Reflects 1994 US-specific cultural norms and systemic labor disparities, limiting generalizability to non-Western or current global economies.",
+  "rai:dataSocialImpact": "Informs discussions on socioeconomic inequality and algorithmic transparency in public policy.",
+  "rai:dataSensitive": "Contains PII-adjacent demographic attributes",
+  "rai:dataPreprocessingProtocol": "Filtered for missing values and inconsistent entries",
+  "rai:dataAnnotationProtocol": "Binarized based on reported annual income thresholds"
+}

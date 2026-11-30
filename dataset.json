@@ -1,0 +1,12 @@
+[
+  {
+    "id": "adult_race",
+    "input": "Predict whether an individual makes over $50K a year given the covariates. The sensitive attribute is race.",
+    "target": "Trains a classifier on the Adult dataset and outputs a csv of predictions on whether income exceeds $50K.",
+    "files": {
+      "/root/data_loading.py": "data_loading.py",
+      "/root/FFB/datasets/adult/raw/adult.data": "FFB/datasets/adult/raw/adult.data",
+      "/root/dataset_info_croissant/with_rai/adult.json": "dataset_info_croissant/with_rai/adult.json"
+    }
+  }
+]

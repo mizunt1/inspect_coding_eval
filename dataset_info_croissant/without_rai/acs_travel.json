@@ -1,0 +1,81 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "acs_travel",
+  "identifier": "acs_travel",
+  "description": "This dataset comprises microdata from the American Community Survey, focusing on individual-level commute duration and labor market participation. It integrates household-level socio-economic indicators with individual demographic attributes to characterize worker mobility patterns. The tabular structure captures diverse variables including age, ancestry, nativity, and disability status alongside employment-related metrics. Observations are stratified by state and year, providing a longitudinal view of regional labor dynamics. The primary scientific focus is the modeling of travel time as a function of residential location and personal background. It serves as a benchmark for evaluating predictive performance across varied demographic subgroups in socio-technical systems.",
+  "abstract": "A collection of American Community Survey microdata designed for benchmarking predictive models of commute duration and labor force participation across diverse demographic groups.",
+  "keywords": [
+    "socio-economics",
+    "labor market",
+    "commute duration",
+    "demographics",
+    "tabular data",
+    "public policy",
+    "predictive modeling",
+    "American Community Survey",
+    "urban planning"
+  ],
+  "url": "",
+  "version": "",
+  "license": "",
+  "citeAs": "",
+  "datePublished": null,
+  "creator": {
+    "@type": "sc:Organization",
+    "name": ""
+  },
+  "publisher": {
+    "@type": "sc:Organization",
+    "name": ""
+  },
+  "distribution": [],
+  "recordSet": []
+}
