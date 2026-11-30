@@ -154,7 +154,6 @@ A model counts as **callable** if the agent ran and the model responded; how wel
 |---|
 | `Qwen/Qwen3-Coder-30B-A3B-Instruct` |
 | `google/gemma-4-31B-it` |
-| `openai/gpt-oss-120b` |
 | `openai/gpt-oss-20b` |
 | `meta-llama/Llama-3.3-70B-Instruct` |
 
