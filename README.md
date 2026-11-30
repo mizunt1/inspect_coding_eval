@@ -1,4 +1,4 @@
-# Stage 2: agents writing ML code with Inspect
+# Stage 2: Evaluating agent written code with Inspect
 
 ## Outline of what this code does
 
@@ -138,26 +138,11 @@ Useful options:
 - `--limit 1`: only run the first task (for testing)
 - `--time-limit 600`: stop each task after 600 seconds instead of letting it hang
 
-### Choosing a model
 
-The model must be served by one of your enabled providers **with tool calling**, because the agent works through tools.
-To list which models your account can use, with each provider and whether it supports tools
-(here filtered for Qwen; change `'qwen'` to e.g. `'gemma'`, `'llama'`, `'gpt-oss'`):
 
-```bash
-curl -s https://router.huggingface.co/v1/models -H "Authorization: Bearer $HF_API_KEY" \
-  | python3 -c "
-import json, sys
-for m in json.load(sys.stdin)['data']:
-    if 'qwen' in m['id'].lower():
-        print(m['id'], ' '.join(f\"{p.get('provider')}(tools={p.get('supports_tools', '?')})\" for p in m.get('providers', [])))"
-```
+### Models tried so far (with the Claude Code agent and Hugging face api)
 
-To force a specific provider, add `:<provider>` to the model name, e.g. `--model openai-api/hf/<model id>:<provider>`.
-
-### Models tried so far (with the Claude Code agent)
-
-This is an infrastructure check: which models can be called through Inspect + `claude_code()`.
+This is an infrastructure check: which models can be called through Inspect + `claude_code()` using Hugging face.
 A model counts as **callable** if the agent ran and the model responded; how well it did the task is not graded yet.
 (See also `models.txt`.) Use each with `--model openai-api/hf/<model>`.
 
@@ -219,11 +204,6 @@ How it works:
 - To add or change questions, edit `metadata.criteria` in `dataset.json`. Each task can have different ones;
   tasks without `criteria` are skipped by this scorer.
 
-### Difference between the two graders
-
-`model_graded_qa` only reads the agent's final message. A model that replies with code as text, without saving or
-running it, can still be marked correct (this happened with Gemma 4, gpt-oss-120b and Llama 3.3 70B).
-`criteria_grader` judges the files the agent actually created, so it catches this.
 
 ### Which model grades
 
@@ -254,12 +234,3 @@ Open a run, then a sample:
 - **Messages** tab: the conversation (what the agent did).
 - **Transcript** tab: the full timeline, including raw model calls.
 
-## Troubleshooting
-
-- **`[claude-code:unrecognized_model]`**: despite the name, this usually means the model provider refused the request.
-  Open the run in `inspect view`, go to the Transcript tab and look at the model calls for the real error
-  (e.g. model not served by your providers, or no tool support). Then try another model or provider.
-- **`No HF_BASE_URL defined in the environment`**: the keys are not set in this terminal (see step 4).
-- **`pip install` fails inside the container / `Temporary failure in name resolution`**: the container has no internet.
-  Add the package to the `Dockerfile` instead.
-- **`permission denied ... docker.sock`**: see step 2.
