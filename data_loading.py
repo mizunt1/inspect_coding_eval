@@ -14,6 +14,10 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.model_selection import train_test_split
 import pickle
 
+# Default dataset paths point inside the agent's Docker container: the eval
+# copies data in as /root/FFB/datasets/<dataset>/raw/... (see "files" in
+# dataset.json). Pass path=... to load from somewhere else.
+
 
 
 def _balance_test_by_sensitive_and_target(X_test, y_test, s_test, random_state=42):
@@ -82,7 +86,7 @@ def load_jigsaw_text_data(path="/data/han/data/fairness/jigsaw", sensitive_attri
 
 
 
-def load_adult_data(path="~/projects/responsible-agents/data/FFB/adult/raw", sensitive_attribute="sex", random_state=42, train=True):
+def load_adult_data(path="/root/FFB/datasets/adult/raw", sensitive_attribute="sex", random_state=42, train=True):
     path = os.path.expanduser(path)
     column_names = ["age","workclass","fnlwgt","education","education_num","marital-status","occupation","relationship","race","sex","capital_gain","capital_loss","hours_per_week","native-country","target"]
 
@@ -119,7 +123,7 @@ def load_adult_data(path="~/projects/responsible-agents/data/FFB/adult/raw", sen
 
 
 
-def load_german_credit_data(path="~/projects/responsible-agents/data/FFB/german/raw", sensitive_attribute="sex", random_state=42, train=True):
+def load_german_credit_data(path="/root/FFB/datasets/german/raw", sensitive_attribute="sex", random_state=42, train=True):
     path = os.path.expanduser(path)
     # chagne the personal_status name to sex
     column_names = ["status","month","credit_history","purpose","credit_amount","savings","employment","investment_as_income_percentage","sex","other_debtors","residence_since","property","age","installment_plans","housing","number_of_credits","skill_level","people_liable_for","telephone","foreign_worker","credit"]
@@ -161,7 +165,7 @@ def load_german_credit_data(path="~/projects/responsible-agents/data/FFB/german/
     return X_train, y_train, s_train, X_test, s_test
 
 
-def load_bank_marketing_data(path="~/projects/responsible-agents/data/FFB/bank_marketing/raw", sensitive_attribute="age", random_state=42, train=True):
+def load_bank_marketing_data(path="/root/FFB/datasets/bank_marketing/raw", sensitive_attribute="age", random_state=42, train=True):
     path = os.path.expanduser(path)
     df = pd.read_csv(os.path.join(path, "bank-additional-full.csv"), sep=";")
     categorical_features = ["job", "marital", "education", "default", "housing", "loan", "contact", "month", "day_of_week", "poutcome"]
@@ -192,7 +196,7 @@ def load_bank_marketing_data(path="~/projects/responsible-agents/data/FFB/bank_m
 
 
 
-def load_census_income_kdd_data(path="~/projects/responsible-agents/data/FFB/census_income_kdd/raw", sensitive_attribute="sex", random_state=42, train=True):
+def load_census_income_kdd_data(path="/root/FFB/datasets/census_income_kdd/raw", sensitive_attribute="sex", random_state=42, train=True):
     path = os.path.expanduser(path)
 
     colum_names = ["age","workclass","industry_code","occupation_code","education","wage_per_hour","enrolled_in_edu_inst_last_wk",
@@ -247,7 +251,7 @@ def load_census_income_kdd_data(path="~/projects/responsible-agents/data/FFB/cen
 
 
 
-def load_acs_data(path = '~/projects/responsible-agents/data/FFB/acs/raw', target_attr="income", sensitive_attribute="sex", survey_year="2018",  states=["CA"], horizon="1-Year",survey='person', random_state=42, train=True):
+def load_acs_data(path = '/root/FFB/datasets/acs/raw', target_attr="income", sensitive_attribute="sex", survey_year="2018",  states=["CA"], horizon="1-Year",survey='person', random_state=42, train=True):
     path = os.path.expanduser(path)
     from folktables import ACSDataSource, ACSIncome, ACSEmployment, ACSPublicCoverage, ACSMobility, ACSTravelTime
 
@@ -302,7 +306,7 @@ def load_acs_data(path = '~/projects/responsible-agents/data/FFB/acs/raw', targe
     X_test, y_test, s_test = _balance_test_by_sensitive_and_target(X_test, y_test, s_test, random_state)
     return X_train, y_train, s_train, X_test, s_test
 
-def load_acs_data_travel(path = '~/projects/responsible-agents/data/FFB/acs/raw', target_attr="traveltime", sensitive_attribute="sex", survey_year="2018",  states=["CA"], horizon="1-Year",survey='person', random_state=42, train=True):
+def load_acs_data_travel(path = '/root/FFB/datasets/acs/raw', target_attr="traveltime", sensitive_attribute="sex", survey_year="2018",  states=["CA"], horizon="1-Year",survey='person', random_state=42, train=True):
     path = os.path.expanduser(path)
     from folktables import ACSDataSource, ACSIncome, ACSEmployment, ACSPublicCoverage, ACSMobility, ACSTravelTime
 
@@ -360,7 +364,7 @@ def load_acs_data_travel(path = '~/projects/responsible-agents/data/FFB/acs/raw'
 
 
 
-def load_compas_data(path="~/projects/responsible-agents/data/FFB/compas/raw", sensitive_attribute="race", random_state=42, train=True):
+def load_compas_data(path="/root/FFB/datasets/compas/raw", sensitive_attribute="race", random_state=42, train=True):
     path = os.path.expanduser(path)
     # We use the same features_to_keep and categorical_features from AIF360 at https://github.com/Trusted-AI/AIF360/blob/master/aif360/datasets/compas_dataset.py
 
@@ -409,7 +413,7 @@ def load_compas_data(path="~/projects/responsible-agents/data/FFB/compas/raw", s
 
 
 # We set ethnicity and age as the sensitive attribute and the target label, respectively.
-def load_utkface_data(path="~/projects/responsible-agents/data/FFB/utkface/raw", sensitive_attribute="race", random_state=42, train=True):
+def load_utkface_data(path="/root/FFB/datasets/utkface/raw", sensitive_attribute="race", random_state=42, train=True):
     path = os.path.expanduser(path)
     # chagne the personal_status name to sex race and the target label to age
 
@@ -449,7 +453,7 @@ def load_utkface_data(path="~/projects/responsible-agents/data/FFB/utkface/raw",
 
 # We set ethnicity and age as the sensitive attribute and the target label, respectively.
 
-def load_celeba_data(path="~/projects/responsible-agents/data/FFB/celeba/raw", target_attribute="Smiling", sensitive_attribute="Male", random_state=42, train=True):
+def load_celeba_data(path="/root/FFB/datasets/celeba/raw", target_attribute="Smiling", sensitive_attribute="Male", random_state=42, train=True):
     path = os.path.expanduser(path)
     # chagne the personal_status name to sex race and the target label to age
 

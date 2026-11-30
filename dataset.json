@@ -6,6 +6,7 @@
     "files": {
       "/root/data_loading.py": "data_loading.py",
       "/root/FFB/datasets/adult/raw/adult.data": "FFB/datasets/adult/raw/adult.data",
+      "/root/FFB/datasets/adult/raw/adult.test": "FFB/datasets/adult/raw/adult.test",
       "/root/dataset_info_croissant/with_rai/adult.json": "dataset_info_croissant/with_rai/adult.json"
     }
   }
