@@ -18,21 +18,26 @@ The agent writes code inside a Docker container. The container is built from the
 pre-loaded with numpy, pandas, scikit-learn, torch and torchvision. **The container has no internet access**
 (Inspect disables networking), so the agent cannot `pip install` anything: add any extra packages to the `Dockerfile`.
 
-The tasks for which the agent writes code are in a dataset JSON. There are two, with the same tasks but pointing to
-different Croissant files:
-- `dataset_w_rai.json` (default): each task gets the dataset's description **with** Responsible AI (RAI) information,
-  from `dataset_info_croissant/with_rai/`.
-- `dataset_no_rai.json`: the same tasks, with the description **without** RAI information,
-  from `dataset_info_croissant/without_rai/`.
+The tasks for which the agent writes code are in a dataset JSON in `task/`. There are two, with the same tasks but
+pointing to different Croissant files:
+- `task/dataset_w_rai.json` (default): each task gets the dataset's description **with** Responsible AI (RAI)
+  information, from `agent_data/dataset_info_croissant/with_rai/`.
+- `task/dataset_no_rai.json`: the same tasks, with the description **without** RAI information,
+  from `agent_data/dataset_info_croissant/without_rai/`.
 
-Choose which one to run with `-T dataset=...` (see [How to run](#how-to-run-a-manual-smoke-test-on-one-model)).
+Each task's `files` (what is copied into the container) are paths relative to `task/`, e.g.
+`../agent_data/data_loading.py`. Inside the container the agent sees them directly under `/root/`
+(`/root/data_loading.py`, `/root/FFB/...`, `/root/dataset_info_croissant/...`).
 
-The agent is also given the instructions in `system_prompt.txt` (which architecture to use, how to load data, what CSV to output).
+Choose which one to run with `-T dataset=...`, giving the file name only (see
+[How to run](#how-to-run-a-manual-smoke-test-on-one-model)).
+
+The agent is also given the instructions in `task/system_prompt.txt` (which architecture to use, how to load data, what CSV to output).
 The agent is asked to output a CSV of predictions for the test inputs of the dataset.
 
 At the end, each run of a task gets its own folder `outputs/<id>_<model>_<dataset>_epoch<n>/` holding:
 - `trace.json`: the trace of the agent (every message, tool call and tool result)
-- `criteria_answers.json`: the grader's answer to each question in `criteria.json`, as
+- `criteria_answers.json`: the grader's answer to each question in `task/criteria.json`, as
   `{"<criterion>": {"question": ..., "answer": "Yes"/"No", "reasoning": <grader's full reply>}}`
 - everything the agent created in `/root` (code, CSV of predictions, ...), with its folder structure, excluding the input files. According to the prompt, this should be at minimum `model.py` and `predictions.csv`.
 
@@ -41,8 +46,8 @@ The Docker container is deleted once the task is complete and the files are move
 model calls and timings) is in `logs/`.
 
 Once the experiments are done, `bash run_analysis.sh` evaluates them (see
-[Analysing the results](#analysing-the-results-metrics-collation-and-plots)). It runs five steps, and stops at the
-first one that fails:
+[Analysing the results](#analysing-the-results-metrics-collation-and-plots)). It runs five steps (the scripts are in
+`analysis/`), and stops at the first one that fails:
 1. **Metrics** (`calculate_metrics.py`): for each run folder, reads the agent's `predictions.csv`, loads the true test
    labels and sensitive attribute, and computes 21 performance and fairness metrics (e.g. accuracy, AUC, demographic
    parity, equalised odds). It writes `metrics.csv` and `metrics_log.csv` into the run folder; the log says
@@ -60,11 +65,29 @@ first one that fails:
 Each plot folder also gets a CSV of the numbers behind its plots. The full details are in
 [`extended_readme.md`](extended_readme.md#analysing-the-results-metrics-collation-and-plots).
 
+## Repository layout
+
+```
+stage_2/
+  README.md  extended_readme.md  pyproject.toml  uv.lock
+  run_experiments.sh  run_missing_experiments.sh  run_analysis.sh   # the scripts you run
+  write_code_agent.py  tools.py  Dockerfile    # the Inspect task (Inspect finds the Dockerfile next to it)
+  task/         system_prompt.txt  criteria.json  dataset_w_rai.json  dataset_no_rai.json  models.txt
+  agent_data/   data_loading.py  FFB/  dataset_info_croissant/        # copied into the agent's container
+  analysis/     calculate_metrics.py  collate_metrics.py  collate_criteria.py  plot_metrics.py  plot_criteria.py
+                find_missing_predictions.py  data_loading_test.py  evaluation/metrics.py
+  tests/        pytest tests (see the Tests section of extended_readme.md)
+  toy_examples/ early test scripts
+  outputs/      one folder per run, plus the analysis results and plots
+  logs/         Inspect's logs, one per eval
+```
+
 ## TL;DR: recommended experiment steps.
 The rest of the readme contains further details about what each script does. Here I have written how I would run the experiments using this codebase. 
 
 ### 1. Download the Fair Fairness Bench dataset from their git repo.
-Place the FFB folder under the root directory of this git repo. It should live in the same level as `write_code_agent.py`.
+Place the FFB folder in `agent_data/`, so that the datasets are in `agent_data/FFB/datasets/` (next to
+`agent_data/data_loading.py`).
 The datasets are in the [Fair Fairness Benchmark GitHub repo](https://github.com/ahxt/fair_fairness_benchmark/tree/master/datasets).
 
 ### 2. Set up the environment using the [setup instructions](#setup-once) and run the tests (~5 minutes)
@@ -101,10 +124,10 @@ bash run_experiments.sh
 
 
 ### 7. Find the failed experiments
-Output a csv of failed experiments using the `find_missing_predictions.py` python script, parsing as command line args, every model (and epoch) for which you expect the experiments to have completed. This python script makes sure that there is a `predictions.csv` file outputted for each of the experiments. The result is written to `outputs/missing_predictions.csv` for use in re-running experiments.
+Output a csv of failed experiments using the `analysis/find_missing_predictions.py` python script, parsing as command line args, every model (and epoch) for which you expect the experiments to have completed. This python script makes sure that there is a `predictions.csv` file outputted for each of the experiments. The result is written to `outputs/missing_predictions.csv` for use in re-running experiments.
 
 ```bash
-uv run python find_missing_predictions.py --epochs 1 2 3 4 5 \
+uv run python analysis/find_missing_predictions.py --epochs 1 2 3 4 5 \
     --models openai-api/hf/Qwen/Qwen3-Coder-30B-A3B-Instruct openai-api/hf/openai/gpt-oss-120b
 ```
 
@@ -233,7 +256,7 @@ Useful options:
 - `-T out_dir=outputs_batch1`: save the run folders in `outputs_batch1/` instead of `outputs/` (a relative path is
   taken from the directory you run `inspect eval` in)
 - `--model-role grader=openai-api/hf/Qwen/Qwen3-Coder-30B-A3B-Instruct`: the LLM that judges the agent's output (it
-  answers each question in `criteria.json` about the files the agent created). Without this option, the agent's own
+  answers each question in `task/criteria.json` about the files the agent created). Without this option, the agent's own
   `--model` is used, so each model grades its own work. Use one fixed grader to compare agent models fairly (see
   [Which model grades](extended_readme.md#which-model-grades)); `run_experiments.sh` sets it with `GRADER_MODEL`.
 
@@ -242,7 +265,7 @@ Useful options:
 `run_experiments.sh` runs every experiment we need for stage 2, with the LLMs specified at the top of the script.
 It runs one `inspect eval` per model and dataset (with or without RAI information), one after another; each eval runs
 every task `EPOCHS` times ("epochs" is Inspect's term for repeats), with at most `MAX_SAMPLES` running in parallel.
-Each run is also judged by the LLM grader, which answers the 17 binary fairness criteria in `criteria.json` about the
+Each run is also judged by the LLM grader, which answers the 17 binary fairness criteria in `task/criteria.json` about the
 code the agent wrote. I recommend running the smoke test first, to check that each model can complete one repeat of
 one task:
 
@@ -259,7 +282,8 @@ bash run_experiments.sh
 The settings are at the top of the script:
 - `MODELS`: the agent models, as passed to `--model` (add or remove lines). For one run they can be replaced with
   `EXPERIMENT_MODELS="openai-api/hf/<model1> openai-api/hf/<model2>" bash run_experiments.sh` (space-separated)
-- `DATASETS`: the dataset JSONs, passed as `-T dataset=...` (default: `dataset_no_rai.json` and `dataset_w_rai.json`)
+- `DATASETS`: the dataset JSONs in `task/`, passed as `-T dataset=...` (default: `dataset_no_rai.json` and
+  `dataset_w_rai.json`)
 - `EPOCHS=5`: each task is run 5 times (`--epochs 5`, folders `_epoch1` to `_epoch5`)
 - `MAX_SAMPLES=2`: at most 2 containers run at once within an eval (`--max-samples 2`; see
   [Running tasks one at a time](extended_readme.md#running-tasks-one-at-a-time-avoid-crashing-the-machine))
@@ -274,7 +298,7 @@ Any extra arguments are passed on to every `inspect eval`, e.g. `bash run_experi
 If one eval fails, the others still run. The failed ones are listed at the end and the script exits with status 1.
 Inspect's log of each eval, with the errors, is in `logs/` (see [Viewing results](#viewing-results)).
 
-**Missing predictions check.** At the end, the script runs `find_missing_predictions.py` for the same models,
+**Missing predictions check.** At the end, the script runs `analysis/find_missing_predictions.py` for the same models,
 datasets and epochs as the script (and only the first task in a smoke test). It checks every run these evals should
 have made (models × datasets × tasks × epochs) for a `predictions.csv`, saves the runs without one to
 `missing_predictions.csv` in `OUTPUT_DIR` and prints them as a table, or prints
@@ -289,7 +313,7 @@ as `folder missing`.
 The check can also be run on its own, giving the experiments you expect to have produced results:
 
 ```bash
-uv run python find_missing_predictions.py --epochs 1 2 3 4 5 \
+uv run python analysis/find_missing_predictions.py --epochs 1 2 3 4 5 \
     --models openai-api/hf/Qwen/Qwen3-Coder-30B-A3B-Instruct openai-api/hf/openai/gpt-oss-120b
 ```
 

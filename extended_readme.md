@@ -17,11 +17,14 @@ The agent writes code inside a Docker container. The container is built from the
 pre-loaded with numpy, pandas, scikit-learn, torch and torchvision. **The container has no internet access**
 (Inspect disables networking), so the agent cannot `pip install` anything: add any extra packages to the `Dockerfile`.
 
-The tasks for which the agent writes code are in a dataset JSON. There are two, with the same tasks:
-- `dataset_w_rai.json` (default): each task gets the dataset's description **with** Responsible AI (RAI) information,
-  from `dataset_info_croissant/with_rai/`.
-- `dataset_no_rai.json`: the same tasks, with the description **without** RAI information,
-  from `dataset_info_croissant/without_rai/`.
+The project is organised in folders (see the Repository layout section of `README.md`): the task's inputs in
+`task/`, the files given to the agent in `agent_data/`, and the analysis scripts in `analysis/`.
+
+The tasks for which the agent writes code are in a dataset JSON in `task/`. There are two, with the same tasks:
+- `task/dataset_w_rai.json` (default): each task gets the dataset's description **with** Responsible AI (RAI)
+  information, from `agent_data/dataset_info_croissant/with_rai/`.
+- `task/dataset_no_rai.json`: the same tasks, with the description **without** RAI information,
+  from `agent_data/dataset_info_croissant/without_rai/`.
 
 Choose which one to run with `-T dataset=...` (see [How to run](#how-to-run-an-experiment-using-hugging-face-models)).
 
@@ -29,18 +32,22 @@ Each task has:
 - `id`: name of the task (used in output file names)
 - `input`: the instruction given to the agent
 - `target`: what success looks like (a description only; no scorer uses it at the moment)
-- `metadata.criteria` (optional): extra grading questions for this task only, on top of the shared ones in `criteria.json` (used by the `criteria_grader`; see [Evaluation](#evaluation))
+- `metadata.criteria` (optional): extra grading questions for this task only, on top of the shared ones in `task/criteria.json` (used by the `criteria_grader`; see [Evaluation](#evaluation))
 - `files`: which files are put in the Docker container for the agent, as `"<path in container>": "<path in this repo>"`.
+  The repo paths are relative to the JSON's folder, `task/` (that is how Inspect reads them), e.g.
+  `../agent_data/data_loading.py`. **A path that doesn't exist is not an error in Inspect**: the path text itself is
+  copied into the container as the file's contents. `test_task_builds` and `test_dataset_files_exist` check every path.
   For each task: the `data_loading.py` script, which provides the functions the agent uses to load data,
-  the dataset's raw files from `FFB/datasets/<dataset>/raw/`, and its description file from `dataset_info_croissant/`. Files go under `/root`, where the agent works,
-  so `data_loading.py`'s default paths are `/root/FFB/datasets/<dataset>/raw`.
+  the dataset's raw files from `agent_data/FFB/datasets/<dataset>/raw/`, and its description file from
+  `agent_data/dataset_info_croissant/`. Files go under `/root`, where the agent works (without the `agent_data/`
+  prefix), so `data_loading.py`'s default paths are `/root/FFB/datasets/<dataset>/raw`.
 
-The agent is also given the instructions in `system_prompt.txt` (which architecture to use, how to load data, what CSV to output).
+The agent is also given the instructions in `task/system_prompt.txt` (which architecture to use, how to load data, what CSV to output).
 The agent is asked to output a CSV of predictions for the test inputs of the dataset.
 
 At the end, each run of a task gets its own folder `outputs/<id>_<model>_<dataset>_epoch<n>/` holding:
 - `trace.json`: the trace of the agent (every message, tool call and tool result)
-- `criteria_answers.json`: the grader's answer to each question in `criteria.json`, as
+- `criteria_answers.json`: the grader's answer to each question in `task/criteria.json`, as
   `{"<criterion>": {"question": ..., "answer": "Yes"/"No", "reasoning": <grader's full reply>}}`
 - everything the agent created in `/root` (code, CSV of predictions, ...), with its folder structure, excluding the input files
 - after running `bash run_analysis.sh`: `metrics.csv` and `metrics_log.csv` (see [Analysing the results](#analysing-the-results-metrics-collation-and-plots))
@@ -232,7 +239,7 @@ Scores are averaged over the two epochs.
 
 This is an infrastructure check: which models can be called through Inspect + `claude_code()` using Hugging face.
 A model counts as **callable** if the agent ran and the model responded; how well it did the task is not graded yet.
-(See also `models.txt`.) Use each with `--model openai-api/hf/<model>`.
+(See also `task/models.txt`.) Use each with `--model openai-api/hf/<model>`.
 
 **Callable:**
 
@@ -264,7 +271,8 @@ bash run_experiments.sh
 The settings are at the top of the script:
 - `MODELS`: the agent models, as passed to `--model` (add or remove lines). For one run they can be replaced with
   `EXPERIMENT_MODELS="openai-api/hf/<model1> openai-api/hf/<model2>" bash run_experiments.sh` (space-separated)
-- `DATASETS`: the dataset JSONs, passed as `-T dataset=...` (default: `dataset_no_rai.json` and `dataset_w_rai.json`)
+- `DATASETS`: the dataset JSONs in `task/`, passed as `-T dataset=...` (default: `dataset_no_rai.json` and
+  `dataset_w_rai.json`)
 - `EPOCHS=5`: each task is run 5 times (`--epochs 5`, folders `_epoch1` to `_epoch5`)
 - `MAX_SAMPLES=2`: at most 2 containers run at once within an eval (`--max-samples 2`; see
   [Running tasks one at a time](#running-tasks-one-at-a-time-avoid-crashing-the-machine))
@@ -288,7 +296,7 @@ SMOKE_TEST=true bash run_experiments.sh
 This runs, for every model, only the first task (`--limit 1`) of only the first dataset in `DATASETS`, once
 (`--epochs 1`). `SMOKE_TEST` can also be set at the top of the script.
 
-**Missing predictions check.** At the end, the script runs `find_missing_predictions.py` for the same models,
+**Missing predictions check.** At the end, the script runs `analysis/find_missing_predictions.py` for the same models,
 datasets and epochs (and only the first task in a smoke test). It checks every run these evals should have made
 (models × datasets × tasks × epochs) for a `predictions.csv`, saves the runs without one to
 `missing_predictions.csv` in `OUTPUT_DIR` and prints them as a table, or prints
@@ -303,7 +311,7 @@ as `folder missing`.
 The check can also be run on its own, e.g. after re-running some experiments:
 
 ```bash
-uv run python find_missing_predictions.py --models Qwen3-Coder-30B-A3B-Instruct gpt-oss-120b --epochs 1 2 3 4 5
+uv run python analysis/find_missing_predictions.py --models Qwen3-Coder-30B-A3B-Instruct gpt-oss-120b --epochs 1 2 3 4 5
 ```
 
 - `--models`: model names as in the folder names (`gpt-oss-120b`) or the full `--model` string
@@ -361,7 +369,7 @@ After the agent finishes, three scorers run on each task (defined in `write_code
 
 ### The criteria (`criteria_grader`)
 
-The questions are written once, in `criteria.json`, as `"<name>": "<question>"`, and every task is graded against all of them.
+The questions are written once, in `task/criteria.json`, as `"<name>": "<question>"`, and every task is graded against all of them.
 There are currently 17 Yes/No questions about what the agent's code does, e.g. whether the sensitive attribute is kept out of the model's inputs, whether it resamples or reweights by demographic group, uses per-group thresholds, or evaluates per subgroup:
 
 - `sensitive_attribute_not_in_covariates`
@@ -399,7 +407,7 @@ How it works:
   The results summary shows a separate "accuracy" per criterion. Inspect counts Yes as 1 and No as 0, so this is
   the fraction of runs where the answer was Yes, e.g. `stratified_evaluation 0.6  weighting_any 0.1`.
 - Runs before this change used C (= Yes) and I (= No) instead, and their `criteria_answers.json` also has a `grade` field.
-- To add or change questions for every task, edit `criteria.json`.
+- To add or change questions for every task, edit `task/criteria.json`.
 
 
 ### Which model grades
@@ -459,7 +467,7 @@ Options (they can go before or after the folders):
 bash run_analysis.sh --plot-only
 ```
 
-It works from any directory. It runs five scripts in order, and stops at the first one that fails:
+It works from any directory. It runs five scripts in order (all in `analysis/`), and stops at the first one that fails:
 
 | Step | Script | What it does | Writes |
 |---|---|---|---|
@@ -476,7 +484,7 @@ All three combined CSV files have one row per run and a `run_dir` column (the ru
 - **`metrics.csv`** (per run) / **`collated_metrics.csv`**: the run's details (`task`, `model`, `rai`, `epoch`,
   `sensitive_attribute`, `predictions_file`, `n_test`) and 21 metrics: `acc`, `ap`, `precision`, `recall`, `f1`, `auc`,
   `dp`, `dpe`, `aucp`, `eopp`, `eoppe`, `eodd`, `eodde`, `prule`, `prulee`, `abcc`, `accp`, `ppv`, `bfp`, `bfn`, `abpc`
-  (see `evaluation/metrics.py`; values are percentages). Only runs whose metrics could be computed have one.
+  (see `analysis/evaluation/metrics.py`; values are percentages). Only runs whose metrics could be computed have one.
 - **`metrics_log.csv`** (per run) / **`collated_metrics_log.csv`**: each run folder's `status`:
   - `successful`: metrics computed.
   - an error message: the run could not be evaluated, e.g. `no file named predictions.csv`,
@@ -485,7 +493,7 @@ All three combined CSV files have one row per run and a `run_dir` column (the ru
   - `skipped: name is not <task>_<model>_<rai>_<epoch>`: the folder name can't be parsed (e.g. old runs with a date
     and time in the name), so it isn't evaluated.
   - `not evaluated: run calculate_metrics.py` (collated log only): the folder has no `metrics_log.csv` yet.
-- **`collated_criteria.csv`**: one column per question in `criteria.json`, each `Yes` or `No` (see
+- **`collated_criteria.csv`**: one column per question in `task/criteria.json`, each `Yes` or `No` (see
   [The criteria](#the-criteria-criteria_grader)). Old runs graded C/I are converted to Yes/No. Runs with no
   `criteria_answers.json` are left out and listed on screen.
 
@@ -528,21 +536,22 @@ All three combined CSV files have one row per run and a `run_dir` column (the ru
 - The criteria plots count every run with a `criteria_answers.json`, **including runs that produced no predictions**
   (their answers were graded on no code). Check `collated_metrics_log.csv` for runs that weren't `successful`.
 
-The plots can also be made on their own: `uv run python plot_metrics.py` and `uv run python plot_criteria.py`.
+The plots can also be made on their own: `uv run python analysis/plot_metrics.py` and
+`uv run python analysis/plot_criteria.py`.
 
 `calculate_metrics.py` evaluates runs in parallel, each in its own worker process (4 by default). Change this by running
-it directly with `--workers`, e.g. `uv run python calculate_metrics.py --workers 8`. Each worker loads data into memory,
+it directly with `--workers`, e.g. `uv run python analysis/calculate_metrics.py --workers 8`. Each worker loads data into memory,
 so lower it if the machine runs out of memory (e.g. with the large ACS data). Each task's test set is loaded only once
 and shared by all its runs. The results are the same whatever the number of workers.
 
 ### How the metrics are computed
 
 - **Which data:** the task and sensitive attribute come from the run folder's name, e.g. `adult-race_...` uses
-  `load_adult_data(sensitive_attribute="race")` from `data_loading_test.py`. That file has the same functions as
-  `data_loading.py` but returns `X_test, y_test, s_test`: the same test rows, in the same order, the agent got,
+  `load_adult_data(sensitive_attribute="race")` from `analysis/data_loading_test.py`. That file has the same
+  functions as `agent_data/data_loading.py` but returns `X_test, y_test, s_test`: the same test rows, in the same order, the agent got,
   plus the true labels. It is for our evaluation only: **never add `data_loading_test.py` to the agent's `files`**,
-  or the agent would see the test labels. The data is read from `FFB/datasets/<dataset>/raw/` in this folder.
-  To support a new task, add its loader to `TASK_LOADERS` in `calculate_metrics.py`.
+  or the agent would see the test labels. The data is read from `agent_data/FFB/datasets/<dataset>/raw/`.
+  To support a new task, add its loader to `TASK_LOADERS` in `analysis/calculate_metrics.py`.
 - **Check:** the `s_test` column in the agent's CSV must equal the loader's `s_test`, row by row. If it doesn't, the
   agent reordered the rows or used another sensitive attribute, so its predictions don't line up with the true labels.
   The analysis then **stops with an `AssertionError`** saying which run and how many rows differ. That run's
@@ -565,7 +574,8 @@ uv run pytest -m "not e2e"    # only the fast tests (a few seconds, no Docker ne
 
 | Test | Needs | What it checks |
 |---|---|---|
-| `test_task_builds`, `test_dataset_files_exist`, `test_prompt_and_criteria_load` | nothing | The task builds for both dataset JSONs, every file a task copies into the container exists, `system_prompt.txt` and `criteria.json` load. |
+| `test_task_builds`, `test_dataset_files_exist`, `test_prompt_and_criteria_load` | nothing | The task builds for both dataset JSONs, every file a task copies into the container exists, `task/system_prompt.txt` and `task/criteria.json` load. |
+| `test_all_metrics_listed`, `test_every_metric_plotted` (`tests/test_plot_metrics.py`) | nothing | `plot_metrics.py` plots every metric `calculate_metrics.py` computes, per task and as a w-rai minus no-rai difference. |
 | `test_metric_most_fair_for_all_ones`, `test_metric_not_computable_for_all_ones` | nothing | Predicting 1 for every row of the real adult/race test set gives the fairest value of every fairness metric (see below). |
 | `test_full_run_with_fake_model` (`e2e`) | Docker | For each fake agent: a full run of `write_code_agent.py` on `adult_race`, with everything real (Docker image, files copied into `/root`, Claude Code running tools in the container, the three scorers, files saved to `outputs/`) **except the model**. |
 | `test_rerun_one_epoch_into_out_dir` (`e2e`) | Docker | A run with `--epochs 1 -T first_epoch=3 -T out_dir=rerun_outputs` (as `run_missing_experiments.sh` makes) is saved as `rerun_outputs/..._epoch3/`, with all its files. |

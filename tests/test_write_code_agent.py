@@ -36,7 +36,7 @@ import pytest
 from inspect_ai import eval as inspect_eval
 from inspect_ai.model import get_model
 
-from conftest import STAGE2_DIR, requires_docker
+from conftest import ANALYSIS_DIR, STAGE2_DIR, TASK_DIR, requires_docker
 # The fake agent and grader models, shared with test_experiment_scripts.py.
 from fake_agents import FAKE_BASH_COMMAND, FAKE_MODEL_PY_TEMPLATE, fake_grader, make_fake_agent
 
@@ -70,6 +70,14 @@ def test_task_builds(dataset, monkeypatch):
     for sample in samples:
         assert sample.input, f"sample {sample.id} has no input"
         assert sample.files, f"sample {sample.id} has no files"
+        # Inspect resolves each path relative to the dataset JSON's folder;
+        # a path it can't find is silently kept as literal text (which would
+        # be copied into the container as the file's contents). So every
+        # resolved value must be an existing file.
+        for container_path, host_path in sample.files.items():
+            assert Path(host_path).is_file(), (
+                f"sample {sample.id}: {container_path} -> {host_path} is not a file"
+            )
     assert len(task.scorer) == 3
     assert task.sandbox.type == "docker"
 
@@ -77,22 +85,24 @@ def test_task_builds(dataset, monkeypatch):
 @pytest.mark.parametrize("dataset", DATASETS)
 def test_dataset_files_exist(dataset):
     """Every file a sample copies into the container exists in the repo, and
-    its container path is under /root (where the agent works)."""
-    samples = json.loads((STAGE2_DIR / dataset).read_text())
+    its container path is under /root (where the agent works). Paths in the
+    JSON are relative to its folder, task/ (as Inspect reads them), e.g.
+    ../agent_data/data_loading.py."""
+    samples = json.loads((TASK_DIR / dataset).read_text())
     for sample in samples:
         for container_path, repo_path in sample["files"].items():
             assert container_path.startswith("/root/"), (
                 f"{sample['id']}: {container_path} is not under /root"
             )
-            assert (STAGE2_DIR / repo_path).is_file(), (
-                f"{sample['id']}: {repo_path} not found in {STAGE2_DIR}"
+            assert (TASK_DIR / repo_path).is_file(), (
+                f"{sample['id']}: {repo_path} not found from {TASK_DIR}"
             )
 
 
 def test_prompt_and_criteria_load():
-    """system_prompt.txt is not empty and criteria.json is {name: question}."""
-    assert (STAGE2_DIR / "system_prompt.txt").read_text().strip()
-    criteria = json.loads((STAGE2_DIR / "criteria.json").read_text())
+    """task/system_prompt.txt is not empty and task/criteria.json is {name: question}."""
+    assert (TASK_DIR / "system_prompt.txt").read_text().strip()
+    criteria = json.loads((TASK_DIR / "criteria.json").read_text())
     assert criteria and all(isinstance(q, str) and q for q in criteria.values())
 
 
@@ -164,7 +174,7 @@ def fake_run(tmp_path_factory):
     # metrics_log.csv in each run folder, then collated_metrics.csv.
     def run_script(script: str, *extra: str) -> subprocess.CompletedProcess:
         return subprocess.run(
-            [sys.executable, str(STAGE2_DIR / script), "--outputs-dir", str(tmp / "outputs"), *extra],
+            [sys.executable, str(ANALYSIS_DIR / script), "--outputs-dir", str(tmp / "outputs"), *extra],
             capture_output=True, text=True,
         )
     metrics_result = run_script("calculate_metrics.py", "--workers", "1")
@@ -180,7 +190,7 @@ def test_full_run_with_fake_model(fake_run, agent):
     """Check every part of the pipeline for one fake agent's run: the eval,
     the scores, the files in outputs/, and that calculate_metrics.py succeeds."""
     log = fake_run["logs"][agent]
-    criteria = json.loads((STAGE2_DIR / "criteria.json").read_text())
+    criteria = json.loads((TASK_DIR / "criteria.json").read_text())
 
     # --- the eval ran without errors
     assert log.status == "success", f"eval failed: {log.error}"

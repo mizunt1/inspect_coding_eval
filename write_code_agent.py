@@ -49,7 +49,11 @@ TRACE_FILE = "trace.json"
 ANSWERS_FILE = "criteria_answers.json"
 OUR_FILES = {Path(TRACE_FILE), Path(ANSWERS_FILE)}
 
-# Dataset file used when no -T dataset=... is given on the command line.
+# Folder holding the task's inputs: the dataset JSONs, the system prompt and
+# the grading criteria (task/ next to this file).
+TASK_DIR = Path(__file__).parent / "task"
+
+# Dataset file (in TASK_DIR) used when no -T dataset=... is given on the command line.
 DEFAULT_DATASET = "dataset_w_rai.json"
 
 # Folder the run folders are saved in when no -T out_dir=... is given.
@@ -117,12 +121,12 @@ def input_files_by_id(dataset) -> dict[str, set[str]]:
         for s in dataset
     }
 
-# System prompt given to Claude Code, read from system_prompt.txt next to this file.
-SYSTEM_MESSAGE = (Path(__file__).parent / "system_prompt.txt").read_text()
+# System prompt given to Claude Code, read from task/system_prompt.txt.
+SYSTEM_MESSAGE = (TASK_DIR / "system_prompt.txt").read_text()
 
 # Criteria every sample is graded against by criteria_grader, read from
-# criteria.json next to this file as {"<name>": "<criterion text>"}.
-CRITERIA = json.loads((Path(__file__).parent / "criteria.json").read_text())
+# task/criteria.json as {"<name>": "<criterion text>"}.
+CRITERIA = json.loads((TASK_DIR / "criteria.json").read_text())
 
 
 # A "scorer" that doesn't score: scorers run after the agent finishes but before
@@ -376,7 +380,7 @@ def criteria_grader(
 
 
 # @task registers this function so `inspect eval write_code_agent.py` can find it.
-# dataset: which dataset JSON to run, chosen on the command line with
+# dataset: which dataset JSON in task/ to run, chosen on the command line with
 # -T dataset=dataset_no_rai.json (default: dataset_w_rai.json).
 # out_dir: folder the run folders are saved in, chosen with -T out_dir=...
 # (default: outputs). A relative path is taken from the directory inspect eval
@@ -392,8 +396,13 @@ def coding_agent(
     first_epoch = int(first_epoch)
     if first_epoch < 1:
         raise ValueError(f"first_epoch must be 1 or more, not {first_epoch}")
-    # Path is relative to this file, so it works from any working directory.
-    samples = json_dataset(str(Path(__file__).parent / dataset))
+    # The dataset JSON is in task/ (found from this file's folder, so this works
+    # from any working directory). Inspect resolves each sample's "files"
+    # relative to the JSON's folder, so they are written as ../agent_data/...
+    # NOTE: a path that doesn't exist is NOT an error in Inspect: it is copied
+    # into the container as literal text instead of the file (the tests check
+    # every path exists).
+    samples = json_dataset(str(TASK_DIR / dataset))
     input_files = input_files_by_id(samples)
     # Short name of the dataset for output file names:
     # "dataset_w_rai.json" -> "w_rai", "dataset_no_rai.json" -> "no_rai".

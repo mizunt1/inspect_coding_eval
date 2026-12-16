@@ -20,8 +20,9 @@ from pathlib import Path
 
 import pandas as pd
 
-# Folder this script is in (stage_2/).
-BASE_DIR = Path(__file__).parent
+# stage_2/, the project folder (this script is in stage_2/analysis/); the
+# outputs/, task/ and agent_data/ paths below are relative to it.
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 # File each run folder holds (written by criteria_grader in write_code_agent.py).
 ANSWERS_FILE = "criteria_answers.json"
@@ -36,7 +37,7 @@ PLOTS_DIR_NAME = "plots"
 # Shared criteria, read only for their order: the output's criterion columns
 # follow criteria.json, then any extra criteria (e.g. a task's own
 # metadata.criteria) in the order they are first seen.
-CRITERIA_FILE = BASE_DIR / "criteria.json"
+CRITERIA_FILE = BASE_DIR / "task" / "criteria.json"
 
 # Runs graded before the switch to Yes/No stored a "grade" of C (= Yes) or
 # I (= No) instead of an "answer"; this converts those.

@@ -39,8 +39,9 @@ from pathlib import Path
 
 import pandas as pd
 
-# Folder this script is in (stage_2/).
-BASE_DIR = Path(__file__).parent
+# stage_2/, the project folder (this script is in stage_2/analysis/); the
+# outputs/, task/ and agent_data/ paths below are relative to it.
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Dataset JSONs checked when --datasets is not given. Each gives a dataset tag
 # in folder names ("dataset_w_rai.json" -> "w_rai" -> "w-rai", as in write_code_agent.py).
@@ -81,7 +82,7 @@ def sample_ids(dataset_file: str, limit: int | None) -> list[str]:
     """Sample ids in one dataset JSON, as written there and in file order,
     e.g. "adult_race" (name_part turns them into folder form). With a limit,
     only the first `limit` tasks, the ones inspect eval --limit runs."""
-    samples = json.loads((BASE_DIR / dataset_file).read_text())
+    samples = json.loads((BASE_DIR / "task" / dataset_file).read_text())
     if limit is not None:
         samples = samples[:limit]
     return [str(sample["id"]) for sample in samples]

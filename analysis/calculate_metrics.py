@@ -54,8 +54,9 @@ import pandas as pd
 import data_loading_test
 from evaluation import metrics as fair_metrics
 
-# Folder this script is in (stage_2/); data paths are relative to it.
-BASE_DIR = Path(__file__).parent
+# stage_2/, the project folder (this script is in stage_2/analysis/); the
+# outputs/, task/ and agent_data/ paths below are relative to it.
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Which data_loading_test.py function to call for each task, matched on the
 # start of the task id (the part before the sensitive attribute), taken from
@@ -123,7 +124,7 @@ def loader_for_task(task: str) -> tuple:
         raise ValueError(f"no loader known for task {task!r} (add it to TASK_LOADERS)")
     loader_name, data_folder, extra_kwargs = TASK_LOADERS[prefix]
     loader = getattr(data_loading_test, loader_name)
-    path = BASE_DIR / "FFB" / "datasets" / data_folder / "raw"
+    path = BASE_DIR / "agent_data" / "FFB" / "datasets" / data_folder / "raw"
     return loader, path, extra_kwargs, sensitive_attribute
 
 
@@ -400,7 +401,7 @@ def main():
     print(f"\nwrote {METRICS_FILE} / {LOG_FILE} into {len(statuses)} run folders in {args.outputs_dir}\n")
     with pd.option_context("display.width", 200, "display.max_colwidth", 100):
         print(pd.DataFrame(sorted(statuses), columns=["run_dir", "status"]).to_string(index=False))
-    print("\nTo combine all runs into one table: uv run python collate_metrics.py")
+    print("\nTo combine all runs into one table: uv run python analysis/collate_metrics.py")
 
 
 if __name__ == "__main__":

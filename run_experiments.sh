@@ -55,7 +55,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
 # Agent models to run, as passed to --model. These are the ones that worked
-# with the Claude Code harness in models.txt; add or remove lines as needed.
+# with the Claude Code harness in task/models.txt; add or remove lines as needed.
 MODELS=(
     "openai-api/hf/Qwen/Qwen3-Coder-30B-A3B-Instruct"
 )
@@ -124,7 +124,7 @@ done
 # epochs as above (and only the first task with the smoke test's --limit 1).
 MISSING_CSV="$OUTPUT_DIR/missing_predictions.csv"
 echo "=== checking for runs without predictions.csv"
-if uv run python find_missing_predictions.py \
+if uv run python analysis/find_missing_predictions.py \
         --models "${MODELS[@]}" \
         --datasets "${DATASETS[@]}" \
         --epochs $(seq 1 "$EPOCHS") \

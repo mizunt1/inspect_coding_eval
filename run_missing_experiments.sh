@@ -147,7 +147,7 @@ done
 # Rewrite the CSV with only the runs that still have no predictions.csv, and
 # print them (or say none are left).
 echo "=== checking the re-run experiments for predictions.csv"
-if uv run python find_missing_predictions.py \
+if uv run python analysis/find_missing_predictions.py \
         --recheck "$MISSING_CSV" \
         --outputs-dir "$OUTPUT_DIR"; then
     if [ "$(wc -l < "$MISSING_CSV")" -gt 1 ]; then

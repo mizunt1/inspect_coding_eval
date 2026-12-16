@@ -20,12 +20,21 @@
 #
 # Example:
 #   from data_loading_test import load_adult_data
-#   X_test, y_test, s_test = load_adult_data(path="FFB/datasets/adult/raw",
+#   X_test, y_test, s_test = load_adult_data(path="agent_data/FFB/datasets/adult/raw",
 #                                            sensitive_attribute="race")
 
 import functools
+import sys
+from pathlib import Path
 
-import data_loading as _dl
+# data_loading.py is in stage_2/agent_data/ (the files given to the agent),
+# not next to this file in stage_2/analysis/, so add that folder to the
+# import path before importing it.
+_AGENT_DATA_DIR = str(Path(__file__).resolve().parent.parent / "agent_data")
+if _AGENT_DATA_DIR not in sys.path:
+    sys.path.insert(0, _AGENT_DATA_DIR)
+
+import data_loading as _dl  # noqa: E402 (needs the path set above)
 
 # The original balancing helper from data_loading.py, kept so it can be put
 # back after each call.

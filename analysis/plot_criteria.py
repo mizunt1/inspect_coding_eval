@@ -39,8 +39,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-# Folder this script is in (stage_2/).
-BASE_DIR = Path(__file__).parent
+# stage_2/, the project folder (this script is in stage_2/analysis/); the
+# outputs/, task/ and agent_data/ paths below are relative to it.
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Readable names for the rai setting in plot titles.
 RAI_LABELS = {"w-rai": "with RAI information", "no-rai": "without RAI information"}

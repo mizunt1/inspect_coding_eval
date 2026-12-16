@@ -1,0 +1,23 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets (API keys)
+.env
+
+# Editor backups (Emacs)
+*~
+\#*#
+.#*
+
+# Tool caches
+.mypy_cache/
+.pytest_cache/
+agent_data/FFB/ 

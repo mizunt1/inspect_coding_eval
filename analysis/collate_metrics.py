@@ -20,8 +20,9 @@ from pathlib import Path
 
 import pandas as pd
 
-# Folder this script is in (stage_2/).
-BASE_DIR = Path(__file__).parent
+# stage_2/, the project folder (this script is in stage_2/analysis/); the
+# outputs/, task/ and agent_data/ paths below are relative to it.
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Names of the per-run files, as written by calculate_metrics.py (kept in sync
 # with METRICS_FILE / LOG_FILE there; not imported, because importing

@@ -10,8 +10,15 @@ import pytest
 # stage_2/ (the folder holding write_code_agent.py). Added to the import path so
 # tests can `import write_code_agent`, as Inspect does when it loads the task file.
 STAGE2_DIR = Path(__file__).resolve().parent.parent
-if str(STAGE2_DIR) not in sys.path:
-    sys.path.insert(0, str(STAGE2_DIR))
+# Folders of the project layout (see the README):
+#   task/        dataset JSONs, system prompt, criteria
+#   analysis/    calculate_metrics.py and the other analysis scripts, added to
+#                the import path so tests can `import calculate_metrics` etc.
+TASK_DIR = STAGE2_DIR / "task"
+ANALYSIS_DIR = STAGE2_DIR / "analysis"
+for _folder in (STAGE2_DIR, ANALYSIS_DIR):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
 
 
 def docker_available() -> bool:

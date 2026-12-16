@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Run the whole analysis of the agents' runs in outputs/:
+#   (all five scripts are in analysis/)
 #   1. calculate_metrics.py  writes metrics.csv + metrics_log.csv into each run folder
 #   2. collate_metrics.py    combines them into outputs/collated_metrics.csv
 #                            and outputs/collated_metrics_log.csv
@@ -71,15 +72,15 @@ PLOTS_DIR="${POSITIONAL[1]:-$OUTPUTS_DIR/plots}"
 
 if [ "$RUN_ANALYSIS" = true ]; then
     echo "=== 1/5: calculating metrics for each run in $OUTPUTS_DIR"
-    uv run python calculate_metrics.py --outputs-dir "$OUTPUTS_DIR"
+    uv run python analysis/calculate_metrics.py --outputs-dir "$OUTPUTS_DIR"
 
     echo
     echo "=== 2/5: collating metrics"
-    uv run python collate_metrics.py --outputs-dir "$OUTPUTS_DIR"
+    uv run python analysis/collate_metrics.py --outputs-dir "$OUTPUTS_DIR"
 
     echo
     echo "=== 3/5: collating criteria answers"
-    uv run python collate_criteria.py --outputs-dir "$OUTPUTS_DIR"
+    uv run python analysis/collate_criteria.py --outputs-dir "$OUTPUTS_DIR"
     echo
 else
     echo "=== skipping steps 1-3 (--plot-only): plotting from the existing collated CSVs"
@@ -96,12 +97,12 @@ fi
 if [ "$RUN_PLOTS" = true ]; then
     echo "=== 4/5: plotting metrics"
     # Reads the combined metrics written by step 2.
-    uv run python plot_metrics.py --metrics-csv "$OUTPUTS_DIR/collated_metrics.csv" --plots-dir "$PLOTS_DIR"
+    uv run python analysis/plot_metrics.py --metrics-csv "$OUTPUTS_DIR/collated_metrics.csv" --plots-dir "$PLOTS_DIR"
 
     echo
     echo "=== 5/5: plotting criteria (radar)"
     # Reads the combined criteria answers written by step 3.
-    uv run python plot_criteria.py --criteria-csv "$OUTPUTS_DIR/collated_criteria.csv" --plots-dir "$PLOTS_DIR"
+    uv run python analysis/plot_criteria.py --criteria-csv "$OUTPUTS_DIR/collated_criteria.csv" --plots-dir "$PLOTS_DIR"
     echo
 else
     echo "=== skipping steps 4-5 (--no-plots)"

@@ -44,8 +44,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-# Folder this script is in (stage_2/).
-BASE_DIR = Path(__file__).parent
+# stage_2/, the project folder (this script is in stage_2/analysis/); the
+# outputs/, task/ and agent_data/ paths below are relative to it.
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 # The fairness metrics computed by calculate_metrics.py (from
 # evaluation/metrics.py), with a readable name and which direction is fairer.
