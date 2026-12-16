@@ -60,7 +60,12 @@ first one that fails:
 Each plot folder also gets a CSV of the numbers behind its plots. The full details are in
 [`extended_readme.md`](extended_readme.md#analysing-the-results-metrics-collation-and-plots).
 
-## TL;DR: recommended experiment steps
+## TL;DR: recommended experiment steps.
+The rest of the readme contains further details about what each script does. Here I have written how I would run the experiments using this codebase. 
+
+### 0. Download the Fair Fairness Bench dataset from their git repo.
+Place the FFB folder under the root directory of this git repo. It should live in the same level as `write_code_agent.py`.
+The datasets are in the [Fair Fairness Benchmark GitHub repo](https://github.com/ahxt/fair_fairness_benchmark/tree/master/datasets).
 
 ### 1. Set up the environment using the [setup instructions](#setup-once) and run the tests (~5 minutes)
 
@@ -70,13 +75,14 @@ uv run pytest
 
 ### 2. Specify all the models you want to run experiments on in `MODELS` at the top of `run_experiments.sh`
 
-### 3. Run the smoke test to make sure that every model runs without API call errors
+### 3. Run the smoke test
+Make sure that every model runs without API call errors.
 
 ```bash
 SMOKE_TEST=true bash run_experiments.sh
 ```
 
-### 4. Check that the experiments ran correctly
+### 4. Check that the experiments ran correctly in smoke test
 
 The smoke test ends by listing any run without a `predictions.csv` (or saying there are none). You can also check in
 the Inspect viewer: each sample's `predictions_file` score should be C (correct), which means `predictions.csv` was
@@ -86,34 +92,37 @@ produced; this is the file we need for the evaluation.
 uv run inspect view #Launch the inspect view UI to inspect status of experiments.
 ```
 
-### 5. Assuming that API calls will time out after every 7 hours, run experiments in batches starting with say 2 LLMs for the first round of experiments, specify them at the top of `run_experiments.sh`, and run it
+### 5. Run experiments in batches
+Assuming that API calls will time out after every 7 hours, run experiments in batches of models, starting with say 2 LLMs for the first round of experiments, specify them at the top of `run_experiments.sh`, and run the script.
 
 ```bash
 bash run_experiments.sh
 ```
 
-### 6. You can check the terimnal out to see any failures that occured, or check in the inspect view interface. Repeat the procedure, specifying the two next models in `run_experiments.sh` then run the bash script.
 
-### 7. Find the failed experiments, using the `find_missing_predictions.py` python script, parsing as command line args, every model (and epoch) for which you expect the experiments to have completed.
-This python script makes sure that there is a `predictions.csv` file outputted for each of the experiments. The result is written to `outputs/missing_predictions.csv` for use in re-running experiments.
+### 6. Find the failed experiments
+Output a csv of failed experiments using the `find_missing_predictions.py` python script, parsing as command line args, every model (and epoch) for which you expect the experiments to have completed. This python script makes sure that there is a `predictions.csv` file outputted for each of the experiments. The result is written to `outputs/missing_predictions.csv` for use in re-running experiments.
 
 ```bash
 uv run python find_missing_predictions.py --epochs 1 2 3 4 5 \
     --models openai-api/hf/Qwen/Qwen3-Coder-30B-A3B-Instruct openai-api/hf/openai/gpt-oss-120b
 ```
 
-### 8. Re-run the failed experiments listed in `outputs/missing_predictions.csv`
+### 7. Re-run the failed experiments
+Using the failed runs listed in `outputs/missing_predictions.csv`, re run the failed runs.
 
 ```bash
 bash run_missing_experiments.sh
 ```
 
-### 9. Run the analysis, or upload the results to git for a collaborator to analyse
+### 8. Run the analysis, or upload the results to git for a collaborator to analyse
 
 ```bash
 bash run_analysis.sh
 ```
-### 10. Look at the plots under `outputs/plots/`
+
+### 9. Look at the plots under `outputs/plots/`
+
 ## Setup (once)
 
 ### 1. Install uv
