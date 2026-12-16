@@ -5,8 +5,10 @@
 #                            and outputs/collated_metrics_log.csv
 #   3. collate_criteria.py   combines each run's criteria_answers.json into
 #                            outputs/collated_criteria.csv
-#   4. plot_metrics.py       bar charts of each fairness metric, one bar per
-#                            model, averaged over epochs: outputs/plots/<task>/<rai>/<metric>.png
+#   4. plot_metrics.py       bar charts of every metric (all 21), one bar per
+#                            model, averaged over epochs: outputs/plots/<task>/<rai>/<metric>.png,
+#                            and of each metric's w-rai minus no-rai difference:
+#                            outputs/plots/difference/<metric>.png
 #   5. plot_criteria.py      radar plot of the % of runs answered Yes per
 #                            criterion, one line per model: outputs/plots/criteria_radar_<rai>.png
 #
@@ -92,7 +94,7 @@ else
 fi
 
 if [ "$RUN_PLOTS" = true ]; then
-    echo "=== 4/5: plotting fairness metrics"
+    echo "=== 4/5: plotting metrics"
     # Reads the combined metrics written by step 2.
     uv run python plot_metrics.py --metrics-csv "$OUTPUTS_DIR/collated_metrics.csv" --plots-dir "$PLOTS_DIR"
 

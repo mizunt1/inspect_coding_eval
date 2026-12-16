@@ -1,17 +1,21 @@
-# Plot the fairness metrics of every task, comparing models, averaged over epochs.
+# Plot every metric of every task, comparing models, averaged over epochs.
 #
 # Reads outputs/collated_metrics.csv (made by run_analysis.sh / collate_metrics.py:
 # one row per run, i.e. per task x model x rai x epoch) and, for each task and
 # each rai setting (w-rai = with RAI information, no-rai = without), makes one
-# bar chart per fairness metric:
+# bar chart per calculated metric (all 21, performance and fairness; see
+# ALL_METRICS):
 #   - one bar per model, its height the metric's mean over that model's epochs;
 #   - an error bar of +/- one standard deviation over the epochs (only when the
 #     model has 2 or more epochs);
 #   - the mean and the number of epochs (n) written above each bar.
 # Each model keeps the same colour in every plot.
+# A metric no run has a value for (e.g. abpc, which can't be computed for
+# constant predictions) can't be plotted: it is skipped and listed on screen.
 #
 # Files written (folders named by the task, then the rai setting):
-#   outputs/plots/<task>/<rai>/<metric>.png   e.g. outputs/plots/adult_race/w-rai/dp.png
+#   outputs/plots/<task>/<rai>/<metric>.png   e.g. outputs/plots/adult_race/w-rai/dp.png,
+#                                             .../acc.png
 #   outputs/plots/<task>/<rai>/summary.csv    mean, std and n per model and metric
 # (the plots folder sits next to the run folders it summarises)
 #
@@ -45,8 +49,7 @@ BASE_DIR = Path(__file__).parent
 
 # The fairness metrics computed by calculate_metrics.py (from
 # evaluation/metrics.py), with a readable name and which direction is fairer.
-# All are percentages. Performance metrics (acc, ap, precision, recall, f1,
-# auc) are not plotted.
+# All are percentages.
 FAIRNESS_METRICS = {
     "dp": ("Demographic parity difference", "lower is fairer"),
     "dpe": ("Demographic parity difference (no threshold)", "lower is fairer"),
@@ -65,8 +68,8 @@ FAIRNESS_METRICS = {
     "bfn": ("Balance for negative class difference", "lower is fairer"),
 }
 
-# The performance metrics (also calculated by calculate_metrics.py), only used
-# in the difference plots. All are percentages; higher is better.
+# The performance metrics (also calculated by calculate_metrics.py). All are
+# percentages; higher is better.
 PERFORMANCE_METRICS = {
     "acc": ("Accuracy", "higher is better"),
     "ap": ("Average precision", "higher is better"),
@@ -77,6 +80,8 @@ PERFORMANCE_METRICS = {
 }
 
 # Every calculated metric: (readable name, which direction is better/fairer).
+# Both the per-task plots and the difference plots plot all of these; they
+# must match calculate_metrics.METRIC_NAMES (checked in the tests).
 ALL_METRICS = {**PERFORMANCE_METRICS, **FAIRNESS_METRICS}
 
 # Folder (inside the plots folder) for the w-rai minus no-rai plots.
@@ -111,7 +116,7 @@ def summarise(runs: pd.DataFrame, metrics: list[str]) -> pd.DataFrame:
 def plot_metric(summary: pd.DataFrame, metric: str, colours: dict[str, str],
                 title: str, out_path: Path) -> None:
     """One bar chart: a bar per model, height = mean of metric over epochs."""
-    name, direction = FAIRNESS_METRICS[metric]
+    name, direction = ALL_METRICS[metric]
     # Models with no value for this metric (all their runs empty) are dropped.
     data = summary[summary[f"{metric}_n"] > 0]
     models = data["model"].tolist()
@@ -247,19 +252,23 @@ def plot_differences(runs: pd.DataFrame, metrics: list[str], colours: dict[str, 
     summary.to_csv(out_dir / "summary.csv", index=False)
 
     n_plots = 0
+    skipped = []  # metrics with no difference available for any model
     for metric in metrics:
         if summary[f"{metric}_n"].sum() == 0:
-            continue  # no difference available for this metric
+            skipped.append(metric)
+            continue
         plot_difference(summary, metric, colours, out_dir / f"{metric}.png")
         n_plots += 1
     print(f"{out_dir}: {len(summary)} model(s), "
           f"{per_task['task'].nunique()} task(s) with both settings")
+    if skipped:
+        print(f"  not plotted (no value in any run): {', '.join(skipped)}")
     return n_plots
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Bar charts of each fairness metric per task and rai setting "
+        description="Bar charts of every metric per task and rai setting "
                     "(one bar per model, averaged over epochs), and of the w-rai minus "
                     "no-rai difference of every metric, averaged over tasks."
     )
@@ -276,8 +285,12 @@ def main():
     if runs.empty:
         raise SystemExit(f"{metrics_csv} has no runs to plot")
 
-    # Plot only the fairness metrics present in the CSV.
-    metrics = [m for m in FAIRNESS_METRICS if m in runs.columns]
+    # Every calculated metric (performance and fairness). One missing from the
+    # CSV (e.g. made by an older calculate_metrics.py) can't be plotted: say so.
+    metrics = [m for m in ALL_METRICS if m in runs.columns]
+    missing = [m for m in ALL_METRICS if m not in runs.columns]
+    if missing:
+        print(f"not in {metrics_csv}, so not plotted: {', '.join(missing)}")
 
     # One colour per model, the same in every plot (models sorted by name).
     palette = plt.get_cmap("tab10").colors
@@ -295,16 +308,19 @@ def main():
         summary.to_csv(out_dir / "summary.csv", index=False)
 
         title = f"{task}, {RAI_LABELS.get(rai, rai)}"
+        skipped = []  # metrics no run of this task and setting has (e.g. abpc)
         for metric in metrics:
             if summary[f"{metric}_n"].sum() == 0:
-                continue  # no run has this metric (e.g. abpc failed everywhere)
+                skipped.append(metric)
+                continue
             plot_metric(summary, metric, colours, title, out_dir / f"{metric}.png")
             n_plots += 1
         print(f"{out_dir}: {len(summary)} model(s), {group['epoch'].nunique()} epoch(s)")
+        if skipped:
+            print(f"  not plotted (no value in any run): {', '.join(skipped)}")
 
-    # Difference plots (w-rai minus no-rai), for every calculated metric.
-    n_plots += plot_differences(runs, [m for m in ALL_METRICS if m in runs.columns],
-                                colours, plots_dir / DIFFERENCE_DIR)
+    # Difference plots (w-rai minus no-rai), for the same metrics.
+    n_plots += plot_differences(runs, metrics, colours, plots_dir / DIFFERENCE_DIR)
 
     print(f"\nwrote {n_plots} plots into {plots_dir}")
 

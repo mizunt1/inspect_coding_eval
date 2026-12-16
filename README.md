@@ -51,7 +51,7 @@ first one that fails:
    `outputs/collated_metrics_log.csv`, one row per run.
 3. **Collate criteria** (`collate_criteria.py`): combines every run's `criteria_answers.json` into
    `outputs/collated_criteria.csv`: one row per run, one Yes/No column per criterion.
-4. **Plot metrics** (`plot_metrics.py`): a bar chart per task, RAI setting and fairness metric, one bar per model
+4. **Plot metrics** (`plot_metrics.py`): a bar chart per task, RAI setting and metric (all 21), one bar per model
    (mean over epochs, ± one standard deviation), in `outputs/plots/<task>/<rai>/`; and a bar chart per metric of the
    effect of the RAI information (with RAI minus without), in `outputs/plots/difference/`.
 5. **Plot criteria** (`plot_criteria.py`): a radar plot per RAI setting of the % of each model's runs answered Yes

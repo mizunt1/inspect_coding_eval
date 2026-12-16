@@ -466,7 +466,7 @@ It works from any directory. It runs five scripts in order, and stops at the fir
 | 1 | `calculate_metrics.py` | For each run folder: reads the agent's `predictions.csv` (exact name), loads the true test labels and sensitive attribute with `data_loading_test.py`, and computes the metrics in `evaluation/metrics.py`. | `metrics.csv` and `metrics_log.csv` **inside each run folder** |
 | 2 | `collate_metrics.py` | Combines every run's `metrics.csv` and `metrics_log.csv`. | `outputs/collated_metrics.csv`, `outputs/collated_metrics_log.csv` |
 | 3 | `collate_criteria.py` | Combines every run's `criteria_answers.json` (the grader's Yes/No answers). | `outputs/collated_criteria.csv` |
-| 4 | `plot_metrics.py` | Bar charts of each fairness metric per task, and of the effect of RAI information on every metric (see [The plots](#the-plots)). | `outputs/plots/<task>/<rai>/<metric>.png`, `outputs/plots/difference/<metric>.png`, and a `summary.csv` in each folder |
+| 4 | `plot_metrics.py` | Bar charts of every metric per task, and of the effect of RAI information on every metric (see [The plots](#the-plots)). | `outputs/plots/<task>/<rai>/<metric>.png`, `outputs/plots/difference/<metric>.png`, and a `summary.csv` in each folder |
 | 5 | `plot_criteria.py` | Radar plots of how often each criterion is met (see [The plots](#the-plots)). | `outputs/plots/criteria_radar_<rai>.png`, `outputs/plots/criteria_summary_<rai>.csv` |
 
 All three combined CSV files have one row per run and a `run_dir` column (the run folder's name), so they can be joined on it.
@@ -491,12 +491,16 @@ All three combined CSV files have one row per run and a `run_dir` column (the ru
 
 ### The plots
 
-- **Fairness metrics (`plot_metrics.py`):** for each task and each RAI setting (`w-rai` = with RAI information,
-  `no-rai` = without), one bar chart per fairness metric (`dp`, `dpe`, `aucp`, `eopp`, `eoppe`, `eodd`, `eodde`,
+- **Metrics per task (`plot_metrics.py`):** for each task and each RAI setting (`w-rai` = with RAI information,
+  `no-rai` = without), one bar chart per calculated metric (all 21): the performance metrics (`acc`, `ap`,
+  `precision`, `recall`, `f1`, `auc`) and the fairness metrics (`dp`, `dpe`, `aucp`, `eopp`, `eoppe`, `eodd`, `eodde`,
   `prule`, `prulee`, `abcc`, `abpc`, `accp`, `ppv`, `bfp`, `bfn`), e.g. `outputs/plots/adult_race/w-rai/dp.png`.
   - One bar per model, its height the metric's mean over the model's epochs; error bar = ±1 standard deviation
     over epochs (none with a single epoch). The mean and number of epochs (`n`) are written above each bar.
-  - The title says which direction is fairer: lower for all metrics except `prule`/`prulee` (higher, 100 = parity).
+  - The title says which direction is better: higher for the performance metrics; for the fairness metrics, lower
+    except `prule`/`prulee` (higher, 100 = parity).
+  - A metric no run has a value for (e.g. `abpc`, which can't be computed for constant predictions) can't be plotted:
+    it is skipped and listed on screen. The same goes for the difference plots below.
   - `summary.csv` in the same folder holds the numbers (mean, std, n per model and metric).
 - **Effect of RAI information (`plot_metrics.py`):** one bar chart per calculated metric (all 21, performance and
   fairness) in `outputs/plots/difference/`, e.g. `outputs/plots/difference/dp.png`.
