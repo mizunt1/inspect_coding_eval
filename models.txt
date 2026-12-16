@@ -2,4 +2,5 @@ openai-api/hf/google/gemma-4-31B-it: worked
 openai-api/hf/openai/gpt-oss-120b: worked
 openai-api/hf/meta-llama/Llama-4-Maverick-17B: does not work on hugging face with claude code harness due to hf using a specific provider (Parasail), which for some reason it doesnt work.
 hf/meta-llama/Llama-3.1-8B-Instruct: claude code overwhelms small model. 
-openai-api/hf/meta-llama/Llama-3.3-70B-Instruct: worked
+openai-api/hf/meta-llama/Llama-3.3-70B-Instruct: issue with tool calling. LLama writes commands as text instead of calling a tool, no files saved as a result. May be an issue with claudecode + llama. 
+openai-api/hf/Qwen/Qwen3-Coder-30B-A3B-Instruct: worked

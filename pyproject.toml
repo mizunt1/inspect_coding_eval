@@ -14,6 +14,7 @@ dependencies = [
     "huggingface-hub>=1.8.0",
     "inspect-ai>=0.3.292",
     "inspect-swe>=0.3.3",
+    "matplotlib>=3.11.2",
     "numpy>=2.5.5",
     "openai>=3.60.0",
     "pandas>=3.1.1",
@@ -31,3 +32,15 @@ stage-2 = "stage_2:main"
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+# Tests live in tests/ (run `uv run pytest` from stage_2/).
+testpaths = ["tests"]
+markers = [
+    "e2e: end-to-end test that runs write_code_agent.py in Docker (slow; deselect with -m \"not e2e\")",
+]

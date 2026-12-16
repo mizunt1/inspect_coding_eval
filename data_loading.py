@@ -16,7 +16,7 @@ import pickle
 
 # Default dataset paths point inside the agent's Docker container: the eval
 # copies data in as /root/FFB/datasets/<dataset>/raw/... (see "files" in
-# dataset.json). Pass path=... to load from somewhere else.
+# dataset_w_rai.json). Pass path=... to load from somewhere else.
 
 
 

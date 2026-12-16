@@ -1,5 +1,5 @@
 # Helpers for reading the agent's work out of its Docker container.
-# Used by the scorers in code_example.py (save_workspace, criteria_grader).
+# Used by the scorers in write_code_agent.py (save_workspace, criteria_grader).
 # They must be called from inside a scorer (or solver), while the sample's
 # container still exists, because they use Inspect's sandbox().
 
