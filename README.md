@@ -65,23 +65,6 @@ Once the experiments are done, `bash run_analysis.sh` evaluates them (see
 Each plot folder also gets a CSV of the numbers behind its plots. The full details are in
 [`extended_readme.md`](extended_readme.md#analysing-the-results-metrics-collation-and-plots).
 
-## Repository layout
-
-```
-stage_2/
-  README.md  extended_readme.md  pyproject.toml  uv.lock
-  run_experiments.sh  run_missing_experiments.sh  run_analysis.sh   # the scripts you run
-  write_code_agent.py  tools.py  Dockerfile    # the Inspect task (Inspect finds the Dockerfile next to it)
-  task/         system_prompt.txt  criteria.json  dataset_w_rai.json  dataset_no_rai.json  models.txt
-  agent_data/   data_loading.py  FFB/  dataset_info_croissant/        # copied into the agent's container
-  analysis/     calculate_metrics.py  collate_metrics.py  collate_criteria.py  plot_metrics.py  plot_criteria.py
-                find_missing_predictions.py  data_loading_test.py  evaluation/metrics.py
-  tests/        pytest tests (see the Tests section of extended_readme.md)
-  toy_examples/ early test scripts
-  outputs/      one folder per run, plus the analysis results and plots
-  logs/         Inspect's logs, one per eval
-```
-
 ## TL;DR: recommended experiment steps.
 The rest of the readme contains further details about what each script does. Here I have written how I would run the experiments using this codebase. 
 
