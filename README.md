@@ -1,7 +1,5 @@
 # Stage 2: Evaluating agent written code with Inspect
 
-## Outline of what this code does
-
 This repo uses [Inspect](https://inspect.aisi.org.uk/) to get coding agents to write code.
 The agent is Claude Code (via the `inspect-swe` package), driven by whichever model you pass with `--model`
 (e.g. a Hugging Face-served model). Inspect routes all of Claude Code's model calls to that model.
@@ -18,7 +16,7 @@ The agent writes code inside a Docker container. The container is built from the
 pre-loaded with numpy, pandas, scikit-learn, torch and torchvision. **The container has no internet access**
 (Inspect disables networking), so the agent cannot `pip install` anything: add any extra packages to the `Dockerfile`.
 
-# File inputs
+### File inputs
 The tasks for which the agent writes code are in a dataset JSON in `task/`. There are two, with the same tasks but
 pointing to different Croissant files:
 - `task/dataset_w_rai.json` (default): each task gets the dataset's description **with** Responsible AI (RAI)
@@ -36,7 +34,7 @@ Choose which one to run with `-T dataset=...`, giving the file name only (see
 The agent is also given the instructions in `task/system_prompt.txt` (which architecture to use, how to load data, what CSV to output).
 The agent is asked to output a CSV of predictions for the test inputs of the dataset.
 
-# Expected outputs
+### Expected outputs
 At the end, each run of a task gets its own folder `outputs/<id>_<model>_<dataset>_epoch<n>/` holding:
 - `trace.json`: the trace of the agent (every message, tool call and tool result)
 - `criteria_answers.json`: the grader's answer to each question in `task/criteria.json`, as
@@ -47,7 +45,7 @@ At the end, each run of a task gets its own folder `outputs/<id>_<model>_<datase
 The Docker container is deleted once the task is complete and the files are moved out of the container and saved. The full log of each run (also including raw
 model calls and timings) is in `logs/`.
 
-# Analysis
+### Analysis
 Once the experiments are done, `bash run_analysis.sh` evaluates them (see
 [Analysing the results](#analysing-the-results-metrics-collation-and-plots)). It runs five steps (the scripts are in
 `analysis/`), and stops at the first one that fails:
