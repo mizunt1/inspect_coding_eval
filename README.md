@@ -74,10 +74,11 @@ Place the FFB folder in `agent_data/`, so that the datasets are in `agent_data/F
 `agent_data/data_loading.py`).
 The datasets are in the [Fair Fairness Benchmark GitHub repo](https://github.com/ahxt/fair_fairness_benchmark/tree/master/datasets).
 
-### 2. Set up the environment using the [setup instructions](#setup-once) and run the tests (~5 minutes)
+### 2. Set up the environment using the [setup instructions](#setup-once) and run the tests.
 
 ```bash
-uv run pytest
+uv sync # ensure uv environment is up to date with current repo version
+uv run pytest # run tests. This will take approx 5 mins, to set up the docker container and run fake exps.
 ```
 
 ### 3. Specify all the models you want to run experiments on in `MODELS` at the top of `run_experiments.sh`
