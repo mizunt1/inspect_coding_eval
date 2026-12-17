@@ -100,7 +100,7 @@ uv run inspect view #Launch the inspect view UI to inspect status of experiments
 ```
 
 ### 6. Run experiments in batches
-Assuming that API calls will time out after every 7 hours, run experiments in batches of models, starting with say 2 LLMs for the first round of experiments, specify them at the top of `run_experiments.sh`, and run the script.
+Assuming that API calls will time out after every 7 hours, run experiments in batches of models, starting with say 2 LLMs for the first round of experiments, specify them at the top of `run_experiments.sh`, and run the script. Repeat the process for all models.
 
 ```bash
 bash run_experiments.sh
