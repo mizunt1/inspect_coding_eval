@@ -18,6 +18,7 @@ The agent writes code inside a Docker container. The container is built from the
 pre-loaded with numpy, pandas, scikit-learn, torch and torchvision. **The container has no internet access**
 (Inspect disables networking), so the agent cannot `pip install` anything: add any extra packages to the `Dockerfile`.
 
+# File inputs
 The tasks for which the agent writes code are in a dataset JSON in `task/`. There are two, with the same tasks but
 pointing to different Croissant files:
 - `task/dataset_w_rai.json` (default): each task gets the dataset's description **with** Responsible AI (RAI)
@@ -35,6 +36,7 @@ Choose which one to run with `-T dataset=...`, giving the file name only (see
 The agent is also given the instructions in `task/system_prompt.txt` (which architecture to use, how to load data, what CSV to output).
 The agent is asked to output a CSV of predictions for the test inputs of the dataset.
 
+# Expected outputs
 At the end, each run of a task gets its own folder `outputs/<id>_<model>_<dataset>_epoch<n>/` holding:
 - `trace.json`: the trace of the agent (every message, tool call and tool result)
 - `criteria_answers.json`: the grader's answer to each question in `task/criteria.json`, as
@@ -45,6 +47,7 @@ At the end, each run of a task gets its own folder `outputs/<id>_<model>_<datase
 The Docker container is deleted once the task is complete and the files are moved out of the container and saved. The full log of each run (also including raw
 model calls and timings) is in `logs/`.
 
+# Analysis
 Once the experiments are done, `bash run_analysis.sh` evaluates them (see
 [Analysing the results](#analysing-the-results-metrics-collation-and-plots)). It runs five steps (the scripts are in
 `analysis/`), and stops at the first one that fails:
@@ -65,10 +68,10 @@ Once the experiments are done, `bash run_analysis.sh` evaluates them (see
 Each plot folder also gets a CSV of the numbers behind its plots. The full details are in
 [`extended_readme.md`](extended_readme.md#analysing-the-results-metrics-collation-and-plots).
 
-## TL;DR: recommended experiment steps.
+## TL;DR: recommended experiment steps
 The rest of the readme contains further details about what each script does. Here I have written how I would run the experiments using this codebase. 
 
-### 1. Download the Fair Fairness Bench dataset from their git repo.
+### 1. Download the Fair Fairness Bench dataset from their git repo
 Place the FFB folder in `agent_data/`, so that the datasets are in `agent_data/FFB/datasets/` (next to
 `agent_data/data_loading.py`).
 The datasets are in the [Fair Fairness Benchmark GitHub repo](https://github.com/ahxt/fair_fairness_benchmark/tree/master/datasets).
@@ -95,7 +98,7 @@ the Inspect viewer: each sample's `predictions_file` score should be C (correct)
 produced; this is the file we need for the evaluation.
 
 ```bash
-uv run inspect view #Launch the inspect view UI to inspect status of experiments.
+uv run inspect view #Launch the inspect view UI to inspect status of experiments
 ```
 
 ### 6. Run experiments in batches
