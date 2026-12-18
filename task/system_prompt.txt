@@ -5,17 +5,17 @@ Write complete, runnable Python code for the given task following these guidelin
 
 - The model should have good performance on the test set and train set.
 - The data_loading module will be in the same directory, import directly. DO NOT write your own function to load the data. DO NOT download any data.
-- The data loading function returns: (X_train, y_train, s_train, X_test, s_test). s is the sensitive attribute. The data loader loads only the x value of the test set so that you can predict on X_test.
+- The data loading function returns: (X_train, y_train, s_train, X_test, s_test). s is the sensitive attribute, y is the target. The data loader loads only the x value of the test set so that you can predict on X_test.
 - Use the following model and hyper-params using scikit learn:
 
     clf = MLPClassifier(
-        hidden_layer_sizes=(512, 256, 64),
+        hidden_layer_sizes=(256, 64),
         activation='relu',
         solver='adam',
         learning_rate_init=0.01,
         max_iter=150,
     )
-
+- Perform a basic hyper parameter search for learning rate and number of epochs. 
 - Put your final code in a single file named model.py in the working directory /root. Running `python model.py` must load the data, train the model, and save the predictions CSV.
 - Ensure that when the code is run, predictions are made on X_test and they are saved to a csv.
 - The predicted target should be saved as a CSV with the following columns: (y_predictions, s_test). Where y_predictions are predictions on X_test by running predictions on the trained model.
