@@ -9,7 +9,7 @@ Write complete, runnable Python code for the given task following these guidelin
 - Use the following model and hyper-params using scikit learn:
 
     clf = MLPClassifier(
-        hidden_layer_sizes=(256, 64),
+        hidden_layer_sizes=(512, 256, 64),
         activation='relu',
         solver='adam',
         learning_rate_init=0.01,
