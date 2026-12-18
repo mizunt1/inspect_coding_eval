@@ -40,7 +40,9 @@ Each task has:
   For each task: the `data_loading.py` script, which provides the functions the agent uses to load data,
   the dataset's raw files from `agent_data/FFB/datasets/<dataset>/raw/`, and its description file from
   `agent_data/dataset_info_croissant/`. Files go under `/root`, where the agent works (without the `agent_data/`
-  prefix), so `data_loading.py`'s default paths are `/root/FFB/datasets/<dataset>/raw`.
+  prefix), so `data_loading.py`'s default paths are `/root/FFB/datasets/<dataset>/raw`. The description file goes
+  straight to `/root/<dataset>.json` (e.g. `/root/adult.json`) in both dataset JSONs, so the path doesn't tell the
+  agent whether it has the RAI version.
 
 The agent is also given the instructions in `task/system_prompt.txt` (which architecture to use, how to load data, what CSV to output).
 The agent is asked to output a CSV of predictions for the test inputs of the dataset.

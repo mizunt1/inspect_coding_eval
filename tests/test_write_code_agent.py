@@ -224,7 +224,8 @@ def test_full_run_with_fake_model(fake_run, agent):
     # ...but not the input files the task gave it.
     assert not (run_dir / "data_loading.py").exists()
     assert not (run_dir / "FFB").exists()
-    assert not (run_dir / "dataset_info_croissant").exists()
+    # The Croissant file, which the dataset JSON puts straight in /root.
+    assert not (run_dir / "adult.json").exists()
 
     # --- the trace: valid JSON, with the agent's Write and Bash calls, and the
     # Bash timeout from write_code_agent.py (BASH_TIMEOUT_MS) seen by the agent.

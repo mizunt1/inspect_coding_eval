@@ -26,7 +26,8 @@ pointing to different Croissant files:
 
 Each task's `files` (what is copied into the container) are paths relative to `task/`, e.g.
 `../agent_data/data_loading.py`. Inside the container the agent sees them directly under `/root/`
-(`/root/data_loading.py`, `/root/FFB/...`, `/root/dataset_info_croissant/...`).
+(`/root/data_loading.py`, `/root/FFB/...`). The Croissant description file goes straight to `/root/<dataset>.json`
+(e.g. `/root/adult.json`) in both dataset JSONs, so the path doesn't tell the agent whether it has the RAI version.
 
 Choose which one to run with `-T dataset=...`, giving the file name only (see
 [How to run](#how-to-run-a-manual-smoke-test-on-one-model)).

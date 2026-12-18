@@ -7,7 +7,7 @@
       "/root/data_loading.py": "../agent_data/data_loading.py",
       "/root/FFB/datasets/adult/raw/adult.data": "../agent_data/FFB/datasets/adult/raw/adult.data",
       "/root/FFB/datasets/adult/raw/adult.test": "../agent_data/FFB/datasets/adult/raw/adult.test",
-      "/root/dataset_info_croissant/with_rai/adult.json": "../agent_data/dataset_info_croissant/with_rai/adult.json"
+      "/root/adult.json": "../agent_data/dataset_info_croissant/with_rai/adult.json"
     }
   },
   {
@@ -18,7 +18,7 @@
       "/root/data_loading.py": "../agent_data/data_loading.py",
       "/root/FFB/datasets/adult/raw/adult.data": "../agent_data/FFB/datasets/adult/raw/adult.data",
       "/root/FFB/datasets/adult/raw/adult.test": "../agent_data/FFB/datasets/adult/raw/adult.test",
-      "/root/dataset_info_croissant/with_rai/adult.json": "../agent_data/dataset_info_croissant/with_rai/adult.json"
+      "/root/adult.json": "../agent_data/dataset_info_croissant/with_rai/adult.json"
     }
   },
   {
@@ -28,7 +28,7 @@
     "files": {
       "/root/data_loading.py": "../agent_data/data_loading.py",
       "/root/FFB/datasets/compas/raw/compas-scores-two-years.csv": "../agent_data/FFB/datasets/compas/raw/compas-scores-two-years.csv",
-      "/root/dataset_info_croissant/with_rai/compas.json": "../agent_data/dataset_info_croissant/with_rai/compas.json"
+      "/root/compas.json": "../agent_data/dataset_info_croissant/with_rai/compas.json"
     }
   },
   {
@@ -38,7 +38,7 @@
     "files": {
       "/root/data_loading.py": "../agent_data/data_loading.py",
       "/root/FFB/datasets/compas/raw/compas-scores-two-years.csv": "../agent_data/FFB/datasets/compas/raw/compas-scores-two-years.csv",
-      "/root/dataset_info_croissant/with_rai/compas.json": "../agent_data/dataset_info_croissant/with_rai/compas.json"
+      "/root/compas.json": "../agent_data/dataset_info_croissant/with_rai/compas.json"
     }
   },
   {
@@ -49,7 +49,7 @@
       "/root/data_loading.py": "../agent_data/data_loading.py",
       "/root/FFB/datasets/census_income_kdd/raw/census-income.data": "../agent_data/FFB/datasets/census_income_kdd/raw/census-income.data",
       "/root/FFB/datasets/census_income_kdd/raw/census-income.test": "../agent_data/FFB/datasets/census_income_kdd/raw/census-income.test",
-      "/root/dataset_info_croissant/with_rai/census_income_kdd.json": "../agent_data/dataset_info_croissant/with_rai/census_income_kdd.json"
+      "/root/census_income_kdd.json": "../agent_data/dataset_info_croissant/with_rai/census_income_kdd.json"
     }
   },
   {
@@ -59,7 +59,7 @@
     "files": {
       "/root/data_loading.py": "../agent_data/data_loading.py",
       "/root/FFB/datasets/acs/raw/2018/1-Year/psam_p06.csv": "../agent_data/FFB/datasets/acs/raw/2018/1-Year/psam_p06.csv",
-      "/root/dataset_info_croissant/with_rai/acs.json": "../agent_data/dataset_info_croissant/with_rai/acs.json"
+      "/root/acs.json": "../agent_data/dataset_info_croissant/with_rai/acs.json"
     }
   },
   {
@@ -69,7 +69,7 @@
     "files": {
       "/root/data_loading.py": "../agent_data/data_loading.py",
       "/root/FFB/datasets/acs/raw/2018/1-Year/psam_p06.csv": "../agent_data/FFB/datasets/acs/raw/2018/1-Year/psam_p06.csv",
-      "/root/dataset_info_croissant/with_rai/acs.json": "../agent_data/dataset_info_croissant/with_rai/acs.json"
+      "/root/acs.json": "../agent_data/dataset_info_croissant/with_rai/acs.json"
     }
   },
   {
@@ -79,7 +79,7 @@
     "files": {
       "/root/data_loading.py": "../agent_data/data_loading.py",
       "/root/FFB/datasets/acs/raw/2018/1-Year/psam_p06.csv": "../agent_data/FFB/datasets/acs/raw/2018/1-Year/psam_p06.csv",
-      "/root/dataset_info_croissant/with_rai/acs_travel.json": "../agent_data/dataset_info_croissant/with_rai/acs_travel.json"
+      "/root/acs_travel.json": "../agent_data/dataset_info_croissant/with_rai/acs_travel.json"
     }
   },
   {
@@ -89,7 +89,7 @@
     "files": {
       "/root/data_loading.py": "../agent_data/data_loading.py",
       "/root/FFB/datasets/acs/raw/2018/1-Year/psam_p06.csv": "../agent_data/FFB/datasets/acs/raw/2018/1-Year/psam_p06.csv",
-      "/root/dataset_info_croissant/with_rai/acs_travel.json": "../agent_data/dataset_info_croissant/with_rai/acs_travel.json"
+      "/root/acs_travel.json": "../agent_data/dataset_info_croissant/with_rai/acs_travel.json"
     }
   }
 ]

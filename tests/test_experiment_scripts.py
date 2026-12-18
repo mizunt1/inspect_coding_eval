@@ -154,6 +154,10 @@ def test_failed_run_is_detected(script_runs):
     assert {"predictions.csv", "trace.json", "model.py"} <= files[GOOD_RUN]
     assert {"trace.json", "model.py"} <= files[FLAKY_RUN]
     assert "predictions.csv" not in files[FLAKY_RUN]
+    # The input files are not copied back out, including the Croissant file,
+    # which the dataset JSONs put straight in /root (as /root/adult.json).
+    for run in (GOOD_RUN, FLAKY_RUN):
+        assert not {"data_loading.py", "FFB", "adult.json"} & files[run], files[run]
 
     # The eval's own check scored the flaky run I (no predictions file).
     flaky_log = next(log for log in script_runs["first_logs"]
